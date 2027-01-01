@@ -714,3 +714,25 @@
 
       document.getElementById("sortBy").addEventListener("change", e => { state.sort = e.target.value; render(); });
       document.getElementById("search").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); render(); });
+
+      const dialog = document.getElementById("modal");
+      const openCard = card => {
+        const vid = card.dataset.vid;
+        document.getElementById("modalTitle").textContent = card.dataset.title;
+        document.getElementById("modalMeta").textContent = card.dataset.meta;
+        document.getElementById("ytFrame").src = `https://www.youtube.com/embed/${vid}?autoplay=1`;
+        document.getElementById("ytExternal").href = `https://www.youtube.com/watch?v=${vid}`;
+        dialog.showModal();
+      };
+      const grid = document.getElementById("grid");
+      grid.addEventListener("click", e => { const card = e.target.closest(".card"); if (card) openCard(card); });
+      grid.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { const card = e.target.closest(".card"); if (card) { e.preventDefault(); openCard(card); } } });
+      document.getElementById("closeModal").addEventListener("click", () => { document.getElementById("ytFrame").src = ""; dialog.close(); });
+
+      document.getElementById("status").textContent = `${state.rows.length.toLocaleString()} episodes · ${channels.length} publishers`;
+      render();
+    }
+    init();
+  </script>
+</body>
+</html>
