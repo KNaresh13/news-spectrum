@@ -57,6 +57,14 @@
     .viz-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
     .viz-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 15px; display: flex; flex-direction: column; }
     .viz-card h3 { margin: 0 0 10px; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); font-weight: 600; }
+    .q-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 0.72rem; color: var(--muted); margin-top: 6px; font-variant-numeric: tabular-nums; }
+    .donut-box { position: relative; width: 104px; height: 104px; flex-shrink: 0; }
+    .donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; text-align: center; }
+    .donut-center strong { font-size: 0.92rem; line-height: 1.05; }
+    .donut-center span { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .cmp-pill-a, .cmp-pill-b { display: inline-block; font-size: 0.65rem; font-weight: 700; padding: 1px 5px; border-radius: 999px; margin-left: 5px; vertical-align: middle; }
+    .cmp-pill-a { background: rgba(47,102,144,0.14); color: #2f6690; }
+    .cmp-pill-b { background: rgba(200,62,77,0.14); color: #c83e4d; }
     .donut-wrap { display: flex; align-items: center; gap: 12px; }
     .donut-legend { font-size: 0.75rem; display: grid; gap: 4px; flex: 1; min-width: 0; }
     .donut-legend div { display: flex; justify-content: space-between; gap: 6px; }
@@ -398,55 +406,76 @@
     function renderDiagrams(filtered, entries, grandViews, a, b, colA, colB, baseER) {
       const top = entries.slice(0, 10);
 
-      // 1. Reach vs. Engagement Bubble Map
-      const pts = top.map(([label, v]) => ({
+      const pts = top.map(([label, v], idx) => ({
         label,
+        idx,
         x: v.viewEps ? v.views / v.viewEps : 0,
         y: avg(v.ers) ?? 0,
-        r: Math.max(4.5, Math.min(16, Math.sqrt(v.views / (grandViews || 1)) * 28)),
-        col: colorMap.get(v.channel) || "#2f6690"
+        views: v.views,
+        r: Math.max(5, Math.min(18, Math.sqrt(v.views / (grandViews || 1)) * 30)),
+        col: colorMap.get(v.channel) || "#2f6690",
+        isA: label === state.cmpA,
+        isB: label === state.cmpB
       }));
-      const maxX = Math.max(...pts.map(p => p.x), 1) * 1.12;
-      const maxY = Math.max(...pts.map(p => p.y), 1) * 1.15;
+      const maxX = Math.max(...pts.map(p => p.x), 1) * 1.15;
+      const maxY = Math.max(...pts.map(p => p.y), 1) * 1.18;
       const avgX = pts.length ? pts.reduce((s, p) => s + p.x, 0) / pts.length : 0;
-      const xPx = x => 26 + (x / maxX) * 224;
-      const yPx = y => 136 - (y / maxY) * 112;
+      const xPx = x => 34 + (x / maxX) * 246;
+      const yPx = y => 148 - (y / maxY) * 116;
+      const gx = xPx(avgX).toFixed(1);
+      const gy = yPx(baseER).toFixed(1);
 
       document.getElementById("quadChart").innerHTML = `
-        <svg viewBox="0 0 260 156" width="100%" role="img" aria-label="Reach vs Engagement bubble map">
-          <line x1="26" y1="136" x2="252" y2="136" stroke="rgba(22,24,29,0.16)" />
-          <line x1="26" y1="20" x2="26" y2="136" stroke="rgba(22,24,29,0.16)" />
-          <line x1="${xPx(avgX)}" y1="20" x2="${xPx(avgX)}" y2="136" stroke="rgba(22,24,29,0.14)" stroke-dasharray="3 3" />
-          <line x1="26" y1="${yPx(baseER)}" x2="252" y2="${yPx(baseER)}" stroke="rgba(22,24,29,0.14)" stroke-dasharray="3 3" />
-          ${pts.map(p => `
-            <circle cx="${xPx(p.x).toFixed(1)}" cy="${yPx(p.y).toFixed(1)}" r="${p.r.toFixed(1)}" fill="${p.col}" fill-opacity="0.72" stroke="#fff" stroke-width="1.2">
-              <title>${escapeAttr(p.label)} — Avg ${fmtCompact(p.x)} · ER ${fmtPct(p.y)}</title>
-            </circle>`).join("")}
-          <text x="138" y="152" text-anchor="middle" font-size="8.5" fill="#686d78">Avg Views / Ep →</text>
-          <text x="9" y="78" text-anchor="middle" font-size="8.5" fill="#686d78" transform="rotate(-90 9 78)">ER % →</text>
-        </svg>`;
+        <svg viewBox="0 0 296 176" width="100%" role="img" aria-label="Reach vs Engagement map">
+          <rect x="34" y="20" width="${Math.max(0, gx - 34)}" height="${Math.max(0, gy - 20)}" fill="rgba(42,123,118,0.05)" />
+          <rect x="${gx}" y="20" width="${Math.max(0, 280 - gx)}" height="${Math.max(0, gy - 20)}" fill="rgba(47,102,144,0.07)" />
+          <line x1="34" y1="148" x2="280" y2="148" stroke="rgba(22,24,29,0.18)" />
+          <line x1="34" y1="20" x2="34" y2="148" stroke="rgba(22,24,29,0.18)" />
+          <line x1="${gx}" y1="20" x2="${gx}" y2="148" stroke="rgba(22,24,29,0.16)" stroke-dasharray="3 3" />
+          <line x1="34" y1="${gy}" x2="280" y2="${gy}" stroke="rgba(22,24,29,0.16)" stroke-dasharray="3 3" />
+          <text x="38" y="29" font-size="7.5" fill="#2a7b76" font-weight="600">HIGH ER</text>
+          <text x="276" y="29" text-anchor="end" font-size="7.5" fill="#2f6690" font-weight="600">STARS</text>
+          <text x="276" y="144" text-anchor="end" font-size="7.5" fill="#686d78">SCALE</text>
+          ${pts.map(p => {
+            const cx = xPx(p.x).toFixed(1);
+            const cy = yPx(p.y).toFixed(1);
+            const ring = (p.isA || p.isB)
+              ? `<circle cx="${cx}" cy="${cy}" r="${(p.r + 3.5).toFixed(1)}" fill="none" stroke="${p.isA ? colA : colB}" stroke-width="1.8" stroke-dasharray="2 2" />`
+              : "";
+            const lbl = (p.isA || p.isB || p.idx < 3)
+              ? `<text x="${cx}" y="${(Number(cy) - p.r - 4).toFixed(1)}" text-anchor="middle" font-size="7.5" font-weight="600" fill="#16181d">${escapeAttr(p.label.split(" ").slice(0, 2).join(" "))}</text>`
+              : "";
+            return `${ring}<circle cx="${cx}" cy="${cy}" r="${p.r.toFixed(1)}" fill="${p.col}" fill-opacity="0.76" stroke="#fff" stroke-width="1.2"><title>${escapeAttr(p.label)} — ${fmtCompact(p.views)} views · Avg ${fmtCompact(p.x)}/ep · ER ${fmtPct(p.y)}</title></circle>${lbl}`;
+          }).join("")}
+          <text x="157" y="168" text-anchor="middle" font-size="8.5" fill="#686d78">Avg Views / Ep (avg ${fmtCompact(avgX)}) →</text>
+          <text x="11" y="84" text-anchor="middle" font-size="8.5" fill="#686d78" transform="rotate(-90 11 84)">ER % (avg ${fmtPct(baseER)}) →</text>
+        </svg>
+        <div class="q-meta"><span>Dashed = slice averages</span><span>Ring = A / B</span></div>`;
 
-      // 2. View Share Donut Ring
       const C = 2 * Math.PI * 36;
       let offset = 0;
-      const ring = top.slice(0, 5).map(([label, v]) => {
+      const top5 = top.slice(0, 5);
+      const top5Frac = top5.reduce((s, [, v]) => s + (grandViews ? v.views / grandViews : 0), 0);
+      const ring = top5.map(([label, v]) => {
         const frac = grandViews ? v.views / grandViews : 0;
         const dash = frac * C;
         const col = colorMap.get(v.channel) || "#2f6690";
         const seg = `<circle cx="50" cy="50" r="36" fill="none" stroke="${col}" stroke-width="13" stroke-dasharray="${dash.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" />`;
         offset += dash;
-        return { seg, label, pct: (frac * 100).toFixed(1), col };
+        return { seg, label, pct: (frac * 100).toFixed(1), er: fmtPct(avg(v.ers)), col };
       });
       document.getElementById("donutChart").innerHTML = `
-        <svg viewBox="0 0 100 100" width="98" height="98" style="transform:rotate(-90deg);flex-shrink:0">
-          <circle cx="50" cy="50" r="36" fill="none" stroke="rgba(22,24,29,0.06)" stroke-width="13" />
-          ${ring.map(r => r.seg).join("")}
-        </svg>
+        <div class="donut-box">
+          <svg viewBox="0 0 100 100" width="104" height="104" style="transform:rotate(-90deg)">
+            <circle cx="50" cy="50" r="36" fill="none" stroke="rgba(22,24,29,0.06)" stroke-width="13" />
+            ${ring.map(r => r.seg).join("")}
+          </svg>
+          <div class="donut-center"><strong>${(top5Frac * 100).toFixed(0)}%</strong><span>Top 5</span></div>
+        </div>
         <div class="donut-legend">
-          ${ring.map(r => `<div><span><i style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${r.col};margin-right:5px"></i>${escapeAttr(r.label)}</span><strong>${r.pct}%</strong></div>`).join("")}
+          ${ring.map(r => `<div><span><i style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${r.col};margin-right:5px"></i>${escapeAttr(r.label)}</span><strong>${r.pct}% · ${r.er}</strong></div>`).join("")}
         </div>`;
 
-      // 3. Tug-of-War (A vs B)
       const aAvgV = a.viewEps ? a.views / a.viewEps : 0;
       const bAvgV = b.viewEps ? b.views / b.viewEps : 0;
       const aER = avg(a.ers) ?? 0;
@@ -471,27 +500,34 @@
           </div>`;
       }).join("");
 
-      // 4. Monthly Pulse Spark-Columns
       const mMap = new Map();
       filtered.forEach(r => {
         if (!r.month) return;
-        mMap.set(r.month, (mMap.get(r.month) || 0) + (r.views || 0));
+        const cur = mMap.get(r.month) || { views: 0, ers: [] };
+        cur.views += r.views || 0;
+        if (r.er !== null) cur.ers.push(r.er);
+        mMap.set(r.month, cur);
       });
       const months = [...mMap.entries()].sort((x, y) => x[0].localeCompare(y[0])).slice(-24);
-      const maxM = Math.max(...months.map(m => m[1]), 1);
+      const maxM = Math.max(...months.map(([, v]) => v.views), 1);
+      const avgM = months.length ? months.reduce((s, [, v]) => s + v.views, 0) / months.length : 0;
+      const peakM = months.reduce((best, cur) => (!best || cur[1].views > best[1].views ? cur : best), null);
+      const avgY = 122 - (avgM / maxM) * 102;
       const bw = months.length ? 236 / months.length : 8;
       document.getElementById("pulseChart").innerHTML = months.length ? `
-        <svg viewBox="0 0 250 144" width="100%" role="img" aria-label="Monthly views spark columns">
-          <line x1="6" y1="124" x2="244" y2="124" stroke="rgba(22,24,29,0.14)" />
+        <svg viewBox="0 0 250 146" width="100%" role="img" aria-label="Monthly views pulse">
+          <line x1="6" y1="122" x2="244" y2="122" stroke="rgba(22,24,29,0.14)" />
+          <line x1="6" y1="${avgY.toFixed(1)}" x2="244" y2="${avgY.toFixed(1)}" stroke="#c83e4d" stroke-opacity="0.5" stroke-dasharray="3 3" />
           ${months.map(([m, v], i) => {
-            const h = Math.max(2, (v / maxM) * 106);
-            return `<rect x="${(8 + i * bw).toFixed(1)}" y="${(124 - h).toFixed(1)}" width="${Math.max(2, bw - 2).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="#2f6690" fill-opacity="0.78"><title>${m}: ${fmtCompact(v)} views</title></rect>`;
+            const h = Math.max(2, (v.views / maxM) * 102);
+            const isPeak = peakM && peakM[0] === m;
+            return `<rect x="${(8 + i * bw).toFixed(1)}" y="${(122 - h).toFixed(1)}" width="${Math.max(2, bw - 2).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${isPeak ? "#c83e4d" : "#2f6690"}" fill-opacity="${isPeak ? "0.92" : "0.72"}"><title>${m}: ${fmtCompact(v.views)} views · ER ${fmtPct(avg(v.ers))}</title></rect>`;
           }).join("")}
           <text x="8" y="138" font-size="8.5" fill="#686d78">${months[0][0]}</text>
           <text x="242" y="138" text-anchor="end" font-size="8.5" fill="#686d78">${months[months.length - 1][0]}</text>
-        </svg>` : `<div class="shelf-note">No dated rows in slice</div>`;
+        </svg>
+        <div class="q-meta"><span>Peak: ${peakM ? `${peakM[0]} (${fmtCompact(peakM[1].views)})` : "—"}</span><span>Red = avg</span></div>` : `<div class="shelf-note">No dated rows in slice</div>`;
 
-      // 5. Issue Overlap Matrix for A vs B
       const issueNames = [...new Set(filtered.map(r => r.issue))].sort();
       document.getElementById("issueMatrix").innerHTML = issueNames.map(iss => {
         const sub = filtered.filter(r => r.issue === iss);
@@ -649,9 +685,10 @@
         const lift = entER !== null ? entER - baseER : null;
         const lc = v.comments > 0 ? `${(v.likes / v.comments).toFixed(1)}x` : "—";
         const activeCls = activeKey === label ? ' class="is-active"' : "";
+        const tag = label === state.cmpA ? '<span class="cmp-pill-a">A</span>' : label === state.cmpB ? '<span class="cmp-pill-b">B</span>' : "";
         return `
           <tr${activeCls} data-key="${escapeAttr(label)}">
-            <td title="${escapeAttr(label)}">${label}</td>
+            <td title="${escapeAttr(label)}">${label}${tag}</td>
             <td>${share.toFixed(1)}%</td>
             <td>${fmtCompact(avgEp)}</td>
             <td>${fmtPct(entER)}</td>
@@ -660,7 +697,6 @@
           </tr>`;
       }).join("");
 
-      // Thumbnail wall: either Filtered Slice or Best of A vs B
       let cards = [];
       if (state.scope === "duel") {
         const matchEntity = (r, key) => lens === "show" ? r.show === key : lens === "month" ? r.month === key : lens === "issue" ? r.issue === key : r.channel === key;
