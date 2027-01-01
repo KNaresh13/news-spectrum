@@ -18,7 +18,7 @@
     }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-    .wrap { max-width: 1240px; margin: 0 auto; padding: 34px 22px 72px; }
+    .wrap { max-width: 1260px; margin: 0 auto; padding: 34px 22px 72px; }
 
     header { display: flex; flex-wrap: wrap; gap: 18px; align-items: baseline; justify-content: space-between; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
     .brand { font-family: "EB Garamond", Georgia, serif; font-size: clamp(2.2rem, 4.2vw, 3.2rem); font-weight: 500; letter-spacing: -0.02em; margin: 0; line-height: 1; }
@@ -26,15 +26,15 @@
     .status { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 
     .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 20px 0 12px; }
-    .bar input { flex: 1 1 240px; min-width: 190px; }
-    input, select, button { font: inherit; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 9px 14px; font-size: 0.86rem; }
+    .bar input { flex: 1 1 220px; min-width: 180px; }
+    input, select, button { font: inherit; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 9px 14px; font-size: 0.85rem; }
     button { cursor: pointer; font-weight: 500; }
     button:focus-visible, select:focus-visible, input:focus-visible, .card:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
     .seg { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
-    .seg button { border: 0; background: transparent; padding: 6px 13px; border-radius: 999px; font-size: 0.82rem; color: var(--muted); }
+    .seg button { border: 0; background: transparent; padding: 6px 12px; border-radius: 999px; font-size: 0.81rem; color: var(--muted); }
     .seg button.active { background: var(--ink); color: var(--surface); }
 
-    .pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 26px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 24px; }
     .pill { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; font-size: 0.82rem; color: var(--muted); }
     .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c, #2563eb); }
     .pill.active { color: var(--ink); border-color: var(--ink); background: #fff; }
@@ -42,7 +42,7 @@
     .shelf { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; margin-bottom: 26px; }
     .shelf-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; justify-content: space-between; margin-bottom: 16px; }
     .shelf-head h2 { margin: 0; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; }
-    .shelf-note { font-size: 0.78rem; color: var(--muted); }
+    .shelf-note { font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 
     .vitals-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .vital { padding: 16px 16px 16px 0; }
@@ -53,16 +53,16 @@
 
     .compare-picks { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .vs { font-family: "EB Garamond", Georgia, serif; font-style: italic; color: var(--muted); padding: 0 2px; }
-    .cmp-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; font-variant-numeric: tabular-nums; margin-bottom: 22px; }
+    .cmp-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; font-variant-numeric: tabular-nums; margin-bottom: 22px; }
     .cmp-table th { text-align: left; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 0 8px 10px; border-bottom: 1px solid var(--line); }
     .cmp-table th:not(:first-child), .cmp-table td:not(:first-child) { text-align: right; }
     .cmp-table td { padding: 9px 8px; border-bottom: 1px dashed rgba(22,24,29,0.08); }
     .cmp-win { font-weight: 700; color: var(--ink); }
     .cmp-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
 
-    .editorial { display: grid; grid-template-columns: 1.15fr 1.25fr; gap: 28px; }
+    .editorial { display: grid; grid-template-columns: 1.05fr 1.35fr; gap: 28px; }
     .panel h3 { margin: 0 0 12px; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); font-weight: 600; }
-    .row { display: grid; grid-template-columns: minmax(0, 155px) 1fr 72px; gap: 10px; align-items: center; padding: 8px 6px; border-bottom: 1px dashed rgba(22,24,29,0.08); font-size: 0.84rem; cursor: pointer; border-radius: 8px; }
+    .row { display: grid; grid-template-columns: minmax(0, 165px) 1fr 74px; gap: 10px; align-items: center; padding: 8px 6px; border-bottom: 1px dashed rgba(22,24,29,0.08); font-size: 0.84rem; cursor: pointer; border-radius: 8px; }
     .row:hover, .row.is-active { background: rgba(22,24,29,0.05); }
     .row.is-active { font-weight: 600; }
     .row span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -70,7 +70,7 @@
     .fill { height: 100%; border-radius: 999px; }
     .num { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-    table.ledger { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    table.ledger { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
     table.ledger th { text-align: left; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 0 6px 10px; border-bottom: 1px solid var(--line); }
     table.ledger td { padding: 8px 6px; border-bottom: 1px dashed rgba(22,24,29,0.08); font-variant-numeric: tabular-nums; cursor: pointer; }
     table.ledger tr:hover td, table.ledger tr.is-active td { background: rgba(22,24,29,0.05); }
@@ -111,7 +111,7 @@
     <header>
       <div>
         <h1 class="brand">NewsSpectrum</h1>
-        <p class="sub">Broadcast index — general vitals shelf, comparative shelf, and episode wall</p>
+        <p class="sub">Vitals shelf, comparative matrix, month & issue lenses, and episode wall</p>
       </div>
       <div class="status" id="status">Loading…</div>
     </header>
@@ -119,16 +119,21 @@
     <div class="bar">
       <input id="search" type="search" placeholder="Search headlines, shows, or publishers…" />
       <select id="showFilter"><option value="">All shows</option></select>
+      <select id="monthFilter"><option value="">All months</option></select>
+      <select id="issueFilter"><option value="">All issues</option></select>
       <select id="sortBy" aria-label="Sort episodes">
         <option value="views">Sort: Views</option>
         <option value="er">Sort: Engagement %</option>
         <option value="ltv">Sort: Like / View %</option>
-        <option value="dur">Sort: Runtime</option>
-        <option value="pos">Sort: Playlist #</option>
+        <option value="ctv">Sort: Comment / View %</option>
+        <option value="vpm">Sort: Views / Min</option>
+        <option value="recent">Sort: Newest</option>
       </select>
       <div class="seg" role="group" aria-label="Lens">
         <button type="button" class="active" data-lens="channel">Publisher</button>
         <button type="button" data-lens="show">Show</button>
+        <button type="button" data-lens="month">Month</button>
+        <button type="button" data-lens="issue">Issue</button>
       </div>
     </div>
 
@@ -147,17 +152,17 @@
           <div class="n" id="vRuntime">—</div>
         </div>
         <div class="vital">
-          <div class="k">Total Views</div>
+          <div class="k">Total Views & Speed</div>
           <div class="v" id="vViews">—</div>
           <div class="n" id="vAvgViews">—</div>
         </div>
         <div class="vital">
           <div class="k">Avg. Engagement</div>
           <div class="v" id="vER">—</div>
-          <div class="n" id="vERCoverage">—</div>
+          <div class="n" id="vLikesComments">—</div>
         </div>
         <div class="vital">
-          <div class="k">Like / View & Comment / View</div>
+          <div class="k">Like / View & L:C Ratio</div>
           <div class="v" id="vLTV">—</div>
           <div class="n" id="vCTV">—</div>
         </div>
@@ -185,7 +190,16 @@
         <div class="panel">
           <h3 id="ledgerTitle">Publisher Ledger</h3>
           <table class="ledger">
-            <thead><tr><th id="ledgerCol">Entity</th><th>Share</th><th>Avg / Ep</th><th>ER</th><th>L/V</th></tr></thead>
+            <thead>
+              <tr>
+                <th id="ledgerCol">Entity</th>
+                <th>Share</th>
+                <th>Avg/Ep</th>
+                <th>ER</th>
+                <th>Lift</th>
+                <th>L:C</th>
+              </tr>
+            </thead>
             <tbody id="ledgerBody"></tbody>
           </table>
         </div>
@@ -210,8 +224,16 @@
   <script>
     const PALETTE = ["#c83e4d","#2f6690","#2a7b76","#b87d2b","#6c5b7b","#3b7a57","#a64d79","#4a5d8a","#c45b28","#3a7ca5"];
     const CSV_PATH = "./prime_shows_master (1).csv";
+    const ISSUE_RULES = [
+      ["Geopolitics & Defense", /\b(china|pakistan|iran|israel|gaza|ukraine|us\b|trump|diplomacy|border|army|air force|pla|isi|kashmir|bangladesh|nepal|syndoor|modi.*jaishankar)\b/i],
+      ["Elections & Parties", /\b(election|vote|poll|bjp|congress|modi|rahul|nitish|tejashwi|delimitation|seat|manifesto|nda|india bloc|annamalai|yogi)\b/i],
+      ["Courts, Rights & Policy", /\b(supreme court|constitution|waqf|article 370|reservation|citizenship|bill|act|judiciary|ban|media|chandrachud)\b/i],
+      ["Economy & Markets", /\b(economy|gdp|tax|budget|inflation|market|rupee|adani|infra|semiconductor|ai\b|jobs|finance)\b/i],
+      ["Society & Culture", /\b(temple|hindu|muslim|caste|religion|sanatana|cinema|bollywood|history|podcast|kumbh|ram)\b/i]
+    ];
+
     const colorMap = new Map();
-    const state = { rows: [], channel: "", show: "", lens: "channel", sort: "views", q: "", cmpA: "", cmpB: "" };
+    const state = { rows: [], channel: "", show: "", month: "", issue: "", lens: "channel", sort: "views", q: "", cmpA: "", cmpB: "" };
 
     function parseCSV(text) {
       const rows = [];
@@ -260,6 +282,16 @@
         .trim() || raw;
     }
 
+    function detectIssue(title) {
+      for (const [label, re] of ISSUE_RULES) if (re.test(title)) return label;
+      return "General / Other";
+    }
+
+    function parseMonth(rawDate) {
+      const m = String(rawDate || "").match(/(\d{4}-\d{2})/);
+      return m ? m[1] : "";
+    }
+
     function fmtDur(sec) {
       const s = Math.max(0, Number(sec) || 0);
       const h = Math.floor(s / 3600);
@@ -298,7 +330,9 @@
       const filtered = state.rows.filter(r => {
         if (state.channel && r.channel !== state.channel) return false;
         if (state.show && r.show !== state.show) return false;
-        if (state.q && !`${r.title} ${r.show} ${r.channel}`.toLowerCase().includes(state.q)) return false;
+        if (state.month && r.month !== state.month) return false;
+        if (state.issue && r.issue !== state.issue) return false;
+        if (state.q && !`${r.title} ${r.show} ${r.channel} ${r.issue} ${r.month}`.toLowerCase().includes(state.q)) return false;
         return true;
       });
 
@@ -306,8 +340,9 @@
         views: (a, b) => (b.views ?? -1) - (a.views ?? -1),
         er: (a, b) => (b.er ?? -1) - (a.er ?? -1),
         ltv: (a, b) => (b.ltv ?? -1) - (a.ltv ?? -1),
-        dur: (a, b) => b.dur - a.dur,
-        pos: (a, b) => (a.posNum ?? 999999) - (b.posNum ?? 999999)
+        ctv: (a, b) => (b.ctv ?? -1) - (a.ctv ?? -1),
+        vpm: (a, b) => (b.vpm ?? -1) - (a.vpm ?? -1),
+        recent: (a, b) => (b.publishedTs || 0) - (a.publishedTs || 0)
       };
       const sorted = [...filtered].sort(sorters[state.sort] || sorters.views);
 
@@ -315,43 +350,55 @@
       const totalSec = filtered.reduce((a, b) => a + b.dur, 0);
       const viewRows = filtered.filter(r => r.views !== null && r.views > 0);
       const totalViews = viewRows.reduce((a, b) => a + b.views, 0);
+      const totalLikes = filtered.reduce((a, b) => a + (b.likes || 0), 0);
+      const totalComments = filtered.reduce((a, b) => a + (b.comments || 0), 0);
       const erVals = filtered.map(r => r.er).filter(v => v !== null);
       const ltvVals = filtered.map(r => r.ltv).filter(v => v !== null);
       const ctvVals = filtered.map(r => r.ctv).filter(v => v !== null);
-      const uniqueShows = new Set(filtered.map(r => r.show)).size;
+      const vpmVals = filtered.map(r => r.vpm).filter(v => v !== null);
+      const avgER = avg(erVals);
+      const avgLTV = avg(ltvVals);
+      const avgCTV = avg(ctvVals);
+      const lcRatioGlobal = totalComments > 0 ? totalLikes / totalComments : null;
 
-      document.getElementById("vitalsNote").textContent = `${uniqueShows} shows · ${viewRows.length.toLocaleString()} with views`;
+      document.getElementById("vitalsNote").textContent = `${new Set(filtered.map(r => r.show)).size} shows · ${new Set(filtered.map(r => r.month).filter(Boolean)).size} months`;
       document.getElementById("vCount").textContent = filtered.length.toLocaleString();
-      document.getElementById("vRuntime").textContent = `${(totalSec / 3600).toFixed(1)}h total`;
+      document.getElementById("vRuntime").textContent = `${(totalSec / 3600).toFixed(1)}h · ${fmtCompact(avg(vpmVals))}/min`;
       document.getElementById("vViews").textContent = fmtCompact(totalViews);
       document.getElementById("vAvgViews").textContent = viewRows.length ? `${fmtCompact(totalViews / viewRows.length)} avg / ep` : "—";
-      document.getElementById("vER").textContent = fmtPct(avg(erVals));
-      document.getElementById("vERCoverage").textContent = `${erVals.length.toLocaleString()} scored`;
-      document.getElementById("vLTV").textContent = fmtPct(avg(ltvVals));
-      document.getElementById("vCTV").textContent = `Comment / View: ${fmtPct(avg(ctvVals))}`;
+      document.getElementById("vER").textContent = fmtPct(avgER);
+      document.getElementById("vLikesComments").textContent = `${fmtCompact(totalLikes)} likes · ${fmtCompact(totalComments)} comments`;
+      document.getElementById("vLTV").textContent = fmtPct(avgLTV);
+      document.getElementById("vCTV").textContent = `C/V ${fmtPct(avgCTV)} · L:C ${lcRatioGlobal ? lcRatioGlobal.toFixed(1) + "x" : "—"}`;
 
       // Shelf 2: Comparison
-      const isShow = state.lens === "show";
-      const activeKey = isShow ? state.show : state.channel;
-      document.getElementById("chartTitle").textContent = isShow ? "Total Views by Show" : "Total Views by Publisher";
-      document.getElementById("ledgerTitle").textContent = isShow ? "Show Ledger" : "Publisher Ledger";
-      document.getElementById("ledgerCol").textContent = isShow ? "Show" : "Publisher";
+      const lens = state.lens;
+      const activeKey = lens === "show" ? state.show : lens === "month" ? state.month : lens === "issue" ? state.issue : state.channel;
+      const labelsMap = { channel: "Publisher", show: "Show", month: "Month", issue: "Issue" };
+      document.getElementById("chartTitle").textContent = `Total Views by ${labelsMap[lens]}`;
+      document.getElementById("ledgerTitle").textContent = `${labelsMap[lens]} Ledger`;
+      document.getElementById("ledgerCol").textContent = labelsMap[lens];
 
       const map = new Map();
       let grandViews = 0;
       filtered.forEach(r => {
-        const key = isShow ? r.show : r.channel;
-        const cur = map.get(key) || { count: 0, views: 0, viewEps: 0, dur: 0, ers: [], ltvs: [], channel: r.channel };
+        const key = lens === "show" ? r.show : lens === "month" ? (r.month || "Unknown") : lens === "issue" ? r.issue : r.channel;
+        const cur = map.get(key) || { count: 0, views: 0, viewEps: 0, likes: 0, comments: 0, ers: [], ltvs: [], vpms: [], channel: r.channel };
         cur.count += 1;
-        cur.dur += r.dur;
+        cur.likes += r.likes || 0;
+        cur.comments += r.comments || 0;
         if (r.views !== null && r.views > 0) { cur.views += r.views; cur.viewEps += 1; grandViews += r.views; }
         if (r.er !== null) cur.ers.push(r.er);
         if (r.ltv !== null) cur.ltvs.push(r.ltv);
+        if (r.vpm !== null) cur.vpms.push(r.vpm);
         map.set(key, cur);
       });
 
-      const entries = [...map.entries()].sort((a, b) => b[1].views - a[1].views);
+      const entries = lens === "month"
+        ? [...map.entries()].sort((a, b) => a[0].localeCompare(b[0]))
+        : [...map.entries()].sort((a, b) => b[1].views - a[1].views);
       const labels = entries.map(([k]) => k);
+
       const cmpASel = document.getElementById("cmpA");
       const cmpBSel = document.getElementById("cmpB");
       if (!labels.includes(state.cmpA)) state.cmpA = labels[0] || "";
@@ -359,8 +406,8 @@
       cmpASel.innerHTML = labels.map(l => `<option value="${escapeAttr(l)}" ${l === state.cmpA ? "selected" : ""}>${l}</option>`).join("");
       cmpBSel.innerHTML = labels.map(l => `<option value="${escapeAttr(l)}" ${l === state.cmpB ? "selected" : ""}>${l}</option>`).join("");
 
-      const a = map.get(state.cmpA) || { count: 0, views: 0, viewEps: 0, dur: 0, ers: [], ltvs: [], channel: "" };
-      const b = map.get(state.cmpB) || { count: 0, views: 0, viewEps: 0, dur: 0, ers: [], ltvs: [], channel: "" };
+      const a = map.get(state.cmpA) || { count: 0, views: 0, viewEps: 0, likes: 0, comments: 0, ers: [], ltvs: [], vpms: [], channel: "" };
+      const b = map.get(state.cmpB) || { count: 0, views: 0, viewEps: 0, likes: 0, comments: 0, ers: [], ltvs: [], vpms: [], channel: "" };
       const colA = colorMap.get(a.channel) || "#2f6690";
       const colB = colorMap.get(b.channel) || "#686d78";
       const aAvgV = a.viewEps ? a.views / a.viewEps : 0;
@@ -369,13 +416,19 @@
       const bER = avg(b.ers) ?? 0;
       const aLTV = avg(a.ltvs) ?? 0;
       const bLTV = avg(b.ltvs) ?? 0;
+      const aLC = a.comments > 0 ? a.likes / a.comments : 0;
+      const bLC = b.comments > 0 ? b.likes / b.comments : 0;
+      const aVPM = avg(a.vpms) ?? 0;
+      const bVPM = avg(b.vpms) ?? 0;
 
       const cmpRows = [
         ["Episodes", a.count, b.count, a.count.toLocaleString(), b.count.toLocaleString(), pctDelta(a.count, b.count)],
         ["Total Views", a.views, b.views, fmtCompact(a.views), fmtCompact(b.views), pctDelta(a.views, b.views)],
         ["Avg Views / Ep", aAvgV, bAvgV, fmtCompact(aAvgV), fmtCompact(bAvgV), pctDelta(aAvgV, bAvgV)],
+        ["Views / Min", aVPM, bVPM, fmtCompact(aVPM), fmtCompact(bVPM), pctDelta(aVPM, bVPM)],
         ["Engagement", aER, bER, fmtPct(aER), fmtPct(bER), `${(aER - bER) >= 0 ? "+" : ""}${(aER - bER).toFixed(2)} pts`],
-        ["Like / View", aLTV, bLTV, fmtPct(aLTV), fmtPct(bLTV), `${(aLTV - bLTV) >= 0 ? "+" : ""}${(aLTV - bLTV).toFixed(2)} pts`]
+        ["Like / View", aLTV, bLTV, fmtPct(aLTV), fmtPct(bLTV), `${(aLTV - bLTV) >= 0 ? "+" : ""}${(aLTV - bLTV).toFixed(2)} pts`],
+        ["Like : Comment", aLC, bLC, aLC ? `${aLC.toFixed(1)}x` : "—", bLC ? `${bLC.toFixed(1)}x` : "—", pctDelta(aLC, bLC)]
       ];
 
       document.getElementById("cmpGrid").innerHTML = `
@@ -383,8 +436,8 @@
           <thead>
             <tr>
               <th>Metric</th>
-              <th><span class="cmp-dot" style="background:${colA}"></span>${state.cmpA || "A"}</th>
-              <th><span class="cmp-dot" style="background:${colB}"></span>${state.cmpB || "B"}</th>
+              <th><span class="cmp-dot" style="background:${colA}"></span>${escapeAttr(state.cmpA || "A")}</th>
+              <th><span class="cmp-dot" style="background:${colB}"></span>${escapeAttr(state.cmpB || "B")}</th>
               <th>Delta (A vs B)</th>
             </tr>
           </thead>
@@ -400,7 +453,7 @@
         </table>`;
 
       const maxViews = Math.max(...entries.map(([, v]) => v.views), 1);
-      document.getElementById("signalBars").innerHTML = entries.slice(0, 10).map(([label, v]) => {
+      document.getElementById("signalBars").innerHTML = entries.slice(0, 12).map(([label, v]) => {
         const col = colorMap.get(v.channel) || "#2f6690";
         const activeCls = activeKey === label ? " is-active" : "";
         return `
@@ -411,24 +464,29 @@
           </div>`;
       }).join("");
 
-      document.getElementById("ledgerBody").innerHTML = entries.slice(0, 10).map(([label, v]) => {
+      const baseER = avgER ?? 0;
+      document.getElementById("ledgerBody").innerHTML = entries.slice(0, 12).map(([label, v]) => {
         const share = grandViews ? (v.views / grandViews) * 100 : 0;
         const avgEp = v.viewEps ? v.views / v.viewEps : 0;
+        const entER = avg(v.ers);
+        const lift = entER !== null ? entER - baseER : null;
+        const lc = v.comments > 0 ? `${(v.likes / v.comments).toFixed(1)}x` : "—";
         const activeCls = activeKey === label ? ' class="is-active"' : "";
         return `
           <tr${activeCls} data-key="${escapeAttr(label)}">
             <td title="${escapeAttr(label)}">${label}</td>
             <td>${share.toFixed(1)}%</td>
             <td>${fmtCompact(avgEp)}</td>
-            <td>${fmtPct(avg(v.ers))}</td>
-            <td>${fmtPct(avg(v.ltvs))}</td>
+            <td>${fmtPct(entER)}</td>
+            <td>${lift !== null ? `${lift >= 0 ? "+" : ""}${lift.toFixed(2)}` : "—"}</td>
+            <td>${lc}</td>
           </tr>`;
       }).join("");
 
       // Episode wall
       document.getElementById("grid").innerHTML = sorted.slice(0, 96).map(r => {
         const col = colorMap.get(r.channel) || "#2f6690";
-        const metaText = `${r.channel} · ${r.show} · ${fmtDur(r.dur)} · ${fmtCompact(r.views)} views · ER ${fmtPct(r.er)} · L/V ${fmtPct(r.ltv)} · C/V ${fmtPct(r.ctv)}`;
+        const metaText = `${r.channel} · ${r.show} · ${r.month || "—"} · ${r.issue} · ${fmtDur(r.dur)} · ${fmtCompact(r.views)} views · ${fmtCompact(r.likes)} likes · ${fmtCompact(r.comments)} comments · ER ${fmtPct(r.er)}`;
         return `
           <article class="card" tabindex="0" data-vid="${escapeAttr(r.videoId)}" data-title="${escapeAttr(r.title)}" data-meta="${escapeAttr(metaText)}">
             <div class="thumb">
@@ -437,8 +495,8 @@
             </div>
             <div class="body">
               <div class="eyebrow">
-                <span class="pub" style="--c:${col}">${isShow ? r.show : r.channel}</span>
-                <span class="rank">#${r.pos || "—"}</span>
+                <span class="pub" style="--c:${col}">${lens === "show" ? r.show : lens === "month" ? (r.month || r.channel) : lens === "issue" ? r.issue : r.channel}</span>
+                <span class="rank">${r.month || (r.pos ? "#" + r.pos : "—")}</span>
               </div>
               <h3 class="title">${r.title}</h3>
               <div class="foot">
@@ -461,21 +519,33 @@
         .map(r => {
           const channel = cleanChannel(r.channel_name);
           if (!channel) return null;
-          const viewsClean = parseNum(r.views_clean);
-          const apiViews = parseNum(r.api_views);
-          const views = viewsClean !== null ? viewsClean : apiViews;
+          const views = parseNum(r.views_clean) ?? parseNum(r.views) ?? parseNum(r.api_views);
+          const likes = parseNum(r.likes ?? r.like_count);
+          const comments = parseNum(r.comments ?? r.comment_count);
+          const dur = parseNum(r.duration_sec) ?? 0;
+          const ltv = parseNum(r.like_to_view_pct) ?? (views && likes !== null ? (likes / views) * 100 : null);
+          const ctv = parseNum(r.comment_to_view_pct) ?? (views && comments !== null ? (comments / views) * 100 : null);
+          const er = parseNum(r.engagement_rate_pct) ?? ((ltv !== null || ctv !== null) ? (ltv || 0) + (ctv || 0) : null);
+          const title = cleanTitle(r.title || "");
+          const publishedAt = (r.published_at || r.date || "").trim();
+          const publishedTs = publishedAt ? Date.parse(publishedAt) : 0;
           return {
             show: (r.show_name || "Untitled Show").trim(),
             channel,
             pos: r.playlist_position || "",
-            posNum: parseNum(r.playlist_position),
             videoId: (r.video_id || "").trim(),
-            title: cleanTitle(r.title || ""),
-            dur: parseNum(r.duration_sec) ?? 0,
+            title,
+            issue: detectIssue(title),
+            month: parseMonth(publishedAt),
+            publishedTs: Number.isFinite(publishedTs) ? publishedTs : 0,
+            dur,
             views,
-            ltv: parseNum(r.like_to_view_pct),
-            ctv: parseNum(r.comment_to_view_pct),
-            er: parseNum(r.engagement_rate_pct)
+            likes,
+            comments,
+            ltv,
+            ctv,
+            er,
+            vpm: (views && dur > 0) ? views / (dur / 60) : null
           };
         })
         .filter(r => r && r.videoId);
@@ -495,10 +565,19 @@
         render();
       };
 
-      const shows = [...new Set(state.rows.map(r => r.show))].sort();
-      const showSel = document.getElementById("showFilter");
-      showSel.innerHTML = `<option value="">All shows</option>` + shows.map(s => `<option value="${escapeAttr(s)}">${s}</option>`).join("");
+      const fillSelect = (id, label, values) => {
+        const sel = document.getElementById(id);
+        sel.innerHTML = `<option value="">${label}</option>` + values.map(v => `<option value="${escapeAttr(v)}">${v}</option>`).join("");
+        return sel;
+      };
+
+      const showSel = fillSelect("showFilter", "All shows", [...new Set(state.rows.map(r => r.show))].sort());
+      const monthSel = fillSelect("monthFilter", "All months", [...new Set(state.rows.map(r => r.month).filter(Boolean))].sort().reverse());
+      const issueSel = fillSelect("issueFilter", "All issues", [...new Set(state.rows.map(r => r.issue))].sort());
+
       showSel.onchange = () => { state.show = showSel.value; render(); };
+      monthSel.onchange = () => { state.month = monthSel.value; render(); };
+      issueSel.onchange = () => { state.issue = issueSel.value; render(); };
 
       document.querySelectorAll(".seg button").forEach(btn => btn.addEventListener("click", () => {
         state.lens = btn.dataset.lens;
@@ -509,9 +588,9 @@
       document.getElementById("cmpA").addEventListener("change", e => { state.cmpA = e.target.value; render(); });
       document.getElementById("cmpB").addEventListener("change", e => { state.cmpB = e.target.value; render(); });
       document.getElementById("resetFilter").addEventListener("click", () => {
-        state.channel = ""; state.show = ""; state.q = "";
+        state.channel = ""; state.show = ""; state.month = ""; state.issue = ""; state.q = "";
         document.getElementById("search").value = "";
-        showSel.value = "";
+        showSel.value = ""; monthSel.value = ""; issueSel.value = "";
         pills.querySelectorAll(".pill").forEach((b, i) => b.classList.toggle("active", i === 0));
         render();
       });
@@ -521,6 +600,8 @@
         if (!el) return;
         const key = el.dataset.key;
         if (state.lens === "show") { state.show = state.show === key ? "" : key; showSel.value = state.show; }
+        else if (state.lens === "month") { state.month = state.month === key ? "" : key; monthSel.value = state.month; }
+        else if (state.lens === "issue") { state.issue = state.issue === key ? "" : key; issueSel.value = state.issue; }
         else { state.channel = state.channel === key ? "" : key; pills.querySelectorAll(".pill").forEach(b => b.classList.toggle("active", b.dataset.ch === state.channel)); }
         render();
       };
