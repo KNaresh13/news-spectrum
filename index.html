@@ -53,21 +53,6 @@
 
     .compare-picks { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .vs { font-family: "EB Garamond", Georgia, serif; font-style: italic; color: var(--muted); padding: 0 2px; }
-
-    .viz-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 22px; }
-    .viz-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
-    .viz-card h3 { margin: 0 0 10px; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); font-weight: 600; }
-    .donut-wrap { display: flex; align-items: center; gap: 14px; }
-    .donut-legend { font-size: 0.78rem; display: grid; gap: 5px; flex: 1; min-width: 0; }
-    .donut-legend div { display: flex; justify-content: space-between; gap: 8px; }
-    .donut-legend span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .tow-row { margin-bottom: 10px; font-size: 0.78rem; font-variant-numeric: tabular-nums; }
-    .tow-top { display: flex; justify-content: space-between; margin-bottom: 4px; color: var(--muted); }
-    .tow-top strong { color: var(--ink); }
-    .tow-track { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; height: 8px; }
-    .tow-l { display: flex; justify-content: flex-end; background: rgba(22,24,29,0.06); border-radius: 999px 0 0 999px; overflow: hidden; }
-    .tow-r { display: flex; justify-content: flex-start; background: rgba(22,24,29,0.06); border-radius: 0 999px 999px 0; overflow: hidden; }
-
     .cmp-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; font-variant-numeric: tabular-nums; margin-bottom: 22px; }
     .cmp-table th { text-align: left; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 0 8px 10px; border-bottom: 1px solid var(--line); }
     .cmp-table th:not(:first-child), .cmp-table td:not(:first-child) { text-align: right; }
@@ -113,7 +98,7 @@
     .m-foot { padding: 14px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 0.84rem; color: var(--muted); }
 
     @media (max-width: 960px) {
-      .viz-grid, .editorial { grid-template-columns: 1fr; }
+      .editorial { grid-template-columns: 1fr; }
       .vitals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .vital:nth-child(3) { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
       .vital:nth-child(4) { border-top: 1px solid var(--line); }
@@ -154,6 +139,7 @@
 
     <div class="pills" id="channelPills"></div>
 
+    <!-- Shelf 1: General Vitals -->
     <section class="shelf" aria-label="General Vitals">
       <div class="shelf-head">
         <h2>General Vitals</h2>
@@ -183,6 +169,7 @@
       </div>
     </section>
 
+    <!-- Shelf 2: Comparison -->
     <section class="shelf" aria-label="Comparison">
       <div class="shelf-head">
         <h2>Comparison Shelf</h2>
@@ -193,22 +180,6 @@
           <button type="button" id="resetFilter">Reset filters</button>
         </div>
       </div>
-
-      <div class="viz-grid">
-        <div class="viz-card">
-          <h3>Reach vs. Engagement Quadrant</h3>
-          <div id="quadChart"></div>
-        </div>
-        <div class="viz-card">
-          <h3>View Share Ring</h3>
-          <div id="donutChart" class="donut-wrap"></div>
-        </div>
-        <div class="viz-card">
-          <h3>Tug-of-War (A vs B)</h3>
-          <div id="towChart"></div>
-        </div>
-      </div>
-
       <div id="cmpGrid"></div>
 
       <div class="editorial">
@@ -355,82 +326,6 @@
       return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
     }
 
-    function renderCatchyViz(entries, grandViews, a, b, colA, colB, baseER) {
-      const top = entries.slice(0, 10);
-
-      const pts = top.map(([label, v]) => ({
-        label,
-        x: v.viewEps ? v.views / v.viewEps : 0,
-        y: avg(v.ers) ?? 0,
-        r: Math.max(5, Math.min(19, Math.sqrt(v.views / (grandViews || 1)) * 32)),
-        col: colorMap.get(v.channel) || "#2f6690"
-      }));
-      const maxX = Math.max(...pts.map(p => p.x), 1) * 1.12;
-      const maxY = Math.max(...pts.map(p => p.y), 1) * 1.15;
-      const avgX = pts.length ? pts.reduce((s, p) => s + p.x, 0) / pts.length : 0;
-      const xPx = x => 26 + (x / maxX) * 238;
-      const yPx = y => 146 - (y / maxY) * 122;
-
-      document.getElementById("quadChart").innerHTML = `
-        <svg viewBox="0 0 280 168" width="100%" role="img" aria-label="Reach vs Engagement bubble chart">
-          <line x1="26" y1="146" x2="266" y2="146" stroke="rgba(22,24,29,0.16)" />
-          <line x1="26" y1="22" x2="26" y2="146" stroke="rgba(22,24,29,0.16)" />
-          <line x1="${xPx(avgX)}" y1="22" x2="${xPx(avgX)}" y2="146" stroke="rgba(22,24,29,0.14)" stroke-dasharray="3 3" />
-          <line x1="26" y1="${yPx(baseER)}" x2="266" y2="${yPx(baseER)}" stroke="rgba(22,24,29,0.14)" stroke-dasharray="3 3" />
-          ${pts.map(p => `
-            <circle cx="${xPx(p.x).toFixed(1)}" cy="${yPx(p.y).toFixed(1)}" r="${p.r.toFixed(1)}" fill="${p.col}" fill-opacity="0.72" stroke="#fff" stroke-width="1.2">
-              <title>${escapeAttr(p.label)} — Avg ${fmtCompact(p.x)} · ER ${fmtPct(p.y)}</title>
-            </circle>`).join("")}
-          <text x="146" y="164" text-anchor="middle" font-size="9" fill="#686d78">Avg Views / Ep →</text>
-          <text x="10" y="84" text-anchor="middle" font-size="9" fill="#686d78" transform="rotate(-90 10 84)">ER % →</text>
-        </svg>`;
-
-      const C = 2 * Math.PI * 38;
-      let offset = 0;
-      const ring = top.slice(0, 6).map(([label, v]) => {
-        const frac = grandViews ? v.views / grandViews : 0;
-        const dash = frac * C;
-        const col = colorMap.get(v.channel) || "#2f6690";
-        const seg = `<circle cx="50" cy="50" r="38" fill="none" stroke="${col}" stroke-width="14" stroke-dasharray="${dash.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" />`;
-        offset += dash;
-        return { seg, label, pct: (frac * 100).toFixed(1), col };
-      });
-      document.getElementById("donutChart").innerHTML = `
-        <svg viewBox="0 0 100 100" width="108" height="108" style="transform:rotate(-90deg);flex-shrink:0">
-          <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(22,24,29,0.06)" stroke-width="14" />
-          ${ring.map(r => r.seg).join("")}
-        </svg>
-        <div class="donut-legend">
-          ${ring.map(r => `<div><span><i style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${r.col};margin-right:6px"></i>${escapeAttr(r.label)}</span><strong>${r.pct}%</strong></div>`).join("")}
-        </div>`;
-
-      const aAvgV = a.viewEps ? a.views / a.viewEps : 0;
-      const bAvgV = b.viewEps ? b.views / b.viewEps : 0;
-      const aER = avg(a.ers) ?? 0;
-      const bER = avg(b.ers) ?? 0;
-      const aLTV = avg(a.ltvs) ?? 0;
-      const bLTV = avg(b.ltvs) ?? 0;
-      const tow = [
-        ["Views", a.views, b.views, fmtCompact(a.views), fmtCompact(b.views)],
-        ["Avg/Ep", aAvgV, bAvgV, fmtCompact(aAvgV), fmtCompact(bAvgV)],
-        ["ER %", aER, bER, fmtPct(aER), fmtPct(bER)],
-        ["L/V %", aLTV, bLTV, fmtPct(aLTV), fmtPct(bLTV)]
-      ];
-      document.getElementById("towChart").innerHTML = tow.map(([lbl, va, vb, fa, fb]) => {
-        const sum = (va + vb) || 1;
-        const pa = (va / sum) * 100;
-        const pb = (vb / sum) * 100;
-        return `
-          <div class="tow-row">
-            <div class="tow-top"><strong>${fa}</strong><span>${lbl}</span><strong>${fb}</strong></div>
-            <div class="tow-track">
-              <div class="tow-l"><div style="width:${pa.toFixed(1)}%;background:${colA}"></div></div>
-              <div class="tow-r"><div style="width:${pb.toFixed(1)}%;background:${colB}"></div></div>
-            </div>
-          </div>`;
-      }).join("");
-    }
-
     function render() {
       const filtered = state.rows.filter(r => {
         if (state.channel && r.channel !== state.channel) return false;
@@ -451,6 +346,7 @@
       };
       const sorted = [...filtered].sort(sorters[state.sort] || sorters.views);
 
+      // Shelf 1: General Vitals
       const totalSec = filtered.reduce((a, b) => a + b.dur, 0);
       const viewRows = filtered.filter(r => r.views !== null && r.views > 0);
       const totalViews = viewRows.reduce((a, b) => a + b.views, 0);
@@ -475,6 +371,7 @@
       document.getElementById("vLTV").textContent = fmtPct(avgLTV);
       document.getElementById("vCTV").textContent = `C/V ${fmtPct(avgCTV)} · L:C ${lcRatioGlobal ? lcRatioGlobal.toFixed(1) + "x" : "—"}`;
 
+      // Shelf 2: Comparison
       const lens = state.lens;
       const activeKey = lens === "show" ? state.show : lens === "month" ? state.month : lens === "issue" ? state.issue : state.channel;
       const labelsMap = { channel: "Publisher", show: "Show", month: "Month", issue: "Issue" };
@@ -523,8 +420,6 @@
       const bLC = b.comments > 0 ? b.likes / b.comments : 0;
       const aVPM = avg(a.vpms) ?? 0;
       const bVPM = avg(b.vpms) ?? 0;
-
-      renderCatchyViz(entries, grandViews, a, b, colA, colB, avgER ?? 0);
 
       const cmpRows = [
         ["Episodes", a.count, b.count, a.count.toLocaleString(), b.count.toLocaleString(), pctDelta(a.count, b.count)],
@@ -588,6 +483,7 @@
           </tr>`;
       }).join("");
 
+      // Episode wall
       document.getElementById("grid").innerHTML = sorted.slice(0, 96).map(r => {
         const col = colorMap.get(r.channel) || "#2f6690";
         const metaText = `${r.channel} · ${r.show} · ${r.month || "—"} · ${r.issue} · ${fmtDur(r.dur)} · ${fmtCompact(r.views)} views · ${fmtCompact(r.likes)} likes · ${fmtCompact(r.comments)} comments · ER ${fmtPct(r.er)}`;
