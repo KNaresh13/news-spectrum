@@ -3,73 +3,89 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>NewsSpectrum — Broadcast Signal Dashboard</title>
+  <title>NewsSpectrum — Signal Index</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f4ef;
-      --surface: #ffffff;
-      --ink: #141720;
-      --muted: #5c6375;
-      --line: rgba(20, 23, 32, 0.12);
-      --radius: 16px;
+      --bg: #f4f1ea;
+      --surface: #fbfaf7;
+      --ink: #16181d;
+      --muted: #686d78;
+      --line: rgba(22, 24, 29, 0.1);
+      --radius: 14px;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Inter", system-ui, sans-serif; }
-    .wrap { max-width: 1260px; margin: 0 auto; padding: 28px 20px 64px; }
-    header { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
-    .brand { font-family: "EB Garamond", Georgia, serif; font-size: clamp(2rem, 4vw, 3rem); line-height: 1; margin: 0; }
-    .sub { color: var(--muted); margin: 6px 0 0; font-size: 0.95rem; }
-    .status { font-size: 0.82rem; color: var(--muted); background: var(--surface); border: 1px solid var(--line); padding: 8px 12px; border-radius: 999px; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 36px 22px 72px; }
 
-    .controls { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; margin: 20px 0 14px; }
-    input, select, button {
-      font: inherit; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 10px 14px;
-    }
-    button { cursor: pointer; font-weight: 600; }
+    header { display: flex; flex-wrap: wrap; gap: 18px; align-items: baseline; justify-content: space-between; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+    .brand { font-family: "EB Garamond", Georgia, serif; font-size: clamp(2.2rem, 4.2vw, 3.2rem); font-weight: 500; letter-spacing: -0.02em; margin: 0; line-height: 1; }
+    .sub { color: var(--muted); margin: 8px 0 0; font-size: 0.92rem; }
+    .status { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.02em; }
 
-    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
-    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 0.85rem; font-weight: 500; cursor: pointer; }
-    .pill .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c, #2563eb); }
-    .pill.active { border-color: var(--c, var(--ink)); box-shadow: 0 0 0 2px color-mix(in srgb, var(--c, var(--ink)) 25%, transparent); }
+    .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 22px 0 14px; }
+    .bar input { flex: 1 1 260px; min-width: 200px; }
+    input, select, button { font: inherit; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 9px 15px; font-size: 0.88rem; }
+    button { cursor: pointer; font-weight: 500; transition: background .15s ease, color .15s ease; }
+    .seg { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
+    .seg button { border: 0; background: transparent; padding: 6px 13px; border-radius: 999px; font-size: 0.82rem; color: var(--muted); }
+    .seg button.active { background: var(--ink); color: var(--surface); }
 
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-bottom: 22px; }
-    .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
-    .kpi .label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-    .kpi .val { font-size: 1.65rem; font-weight: 700; margin-top: 6px; }
-    .kpi .hint { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 26px; }
+    .pill { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; font-size: 0.82rem; color: var(--muted); }
+    .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c, #2563eb); opacity: 0.9; }
+    .pill.active { color: var(--ink); border-color: var(--ink); background: #fff; }
 
-    .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; margin-bottom: 26px; }
-    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
-    .panel h2 { margin: 0 0 14px; font-size: 0.85rem; letter-spacing: 0.05em; color: var(--muted); text-transform: uppercase; }
-    .bar-row { display: grid; grid-template-columns: 135px 1fr 68px; gap: 10px; align-items: center; margin-bottom: 9px; font-size: 0.84rem; }
-    .bar-track { height: 10px; border-radius: 999px; background: rgba(20,23,32,0.08); overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 999px; }
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 30px; }
+    .metric { padding: 18px 16px 18px 0; }
+    .metric + .metric { border-left: 1px solid var(--line); padding-left: 20px; }
+    .metric .k { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); }
+    .metric .v { font-family: "EB Garamond", Georgia, serif; font-size: 2.1rem; line-height: 1.05; margin-top: 6px; }
+    .metric .n { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
-    .card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(20,23,32,0.09); }
-    .thumb-wrap { position: relative; aspect-ratio: 16/9; background: #111; }
-    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .badge-dur { position: absolute; bottom: 10px; right: 10px; background: rgba(14,17,24,0.86); color: #fff; font-size: 0.74rem; font-weight: 600; padding: 3px 8px; border-radius: 8px; }
-    .badge-er { position: absolute; top: 10px; left: 10px; background: rgba(14,17,24,0.86); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
-    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .meta { display: flex; justify-content: space-between; gap: 8px; font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+    .editorial { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; margin-bottom: 34px; }
+    .panel { padding: 6px 0; }
+    .panel-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+    .panel h2 { margin: 0; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); font-weight: 600; }
+    .row { display: grid; grid-template-columns: minmax(0, 165px) 1fr 78px; gap: 12px; align-items: center; padding: 7px 0; border-bottom: 1px dashed rgba(22,24,29,0.08); font-size: 0.84rem; }
+    .row span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .track { height: 5px; border-radius: 999px; background: rgba(22,24,29,0.07); overflow: hidden; }
+    .fill { height: 100%; border-radius: 999px; }
+    .num { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    table.ledger { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    table.ledger th { text-align: left; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 0 6px 10px; border-bottom: 1px solid var(--line); font-weight: 600; }
+    table.ledger td { padding: 8px 6px; border-bottom: 1px dashed rgba(22,24,29,0.08); }
+    table.ledger td:last-child, table.ledger th:last-child { text-align: right; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 20px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: transform .18s ease, border-color .18s ease; }
+    .card:hover { transform: translateY(-2px); border-color: rgba(22,24,29,0.28); }
+    .thumb { position: relative; aspect-ratio: 16/9; background: #14161b; overflow: hidden; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .tag { position: absolute; bottom: 9px; right: 9px; background: rgba(22,24,29,0.82); backdrop-filter: blur(6px); color: #fff; font-size: 0.72rem; padding: 3px 7px; border-radius: 6px; font-variant-numeric: tabular-nums; }
+    .body { padding: 14px 15px 16px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+    .eyebrow { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em; }
     .pub { color: var(--c, var(--ink)); }
-    .title { font-family: "EB Garamond", Georgia, serif; font-size: 1.2rem; line-height: 1.24; margin: 0; }
-    .stats-row { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.76rem; color: var(--muted); }
-    .chip { background: rgba(20,23,32,0.05); padding: 3px 8px; border-radius: 999px; font-weight: 600; color: var(--ink); }
-    .show { font-size: 0.8rem; color: var(--muted); margin-top: auto; }
+    .rank { color: var(--muted); font-variant-numeric: tabular-nums; }
+    .title { font-family: "EB Garamond", Georgia, serif; font-size: 1.24rem; line-height: 1.22; margin: 0; font-weight: 500; }
+    .foot { margin-top: auto; padding-top: 6px; display: flex; justify-content: space-between; gap: 8px; font-size: 0.76rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-    dialog { width: min(880px, 94vw); border: none; border-radius: 18px; padding: 0; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.35); background: var(--surface); color: var(--ink); }
-    dialog::backdrop { background: rgba(10,12,18,0.68); }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--line); gap: 12px; }
-    .modal-player { aspect-ratio: 16/9; background: #000; }
-    .modal-player iframe { width: 100%; height: 100%; border: 0; }
-    .modal-foot { padding: 14px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 0.86rem; color: var(--muted); }
-    @media (max-width: 780px) { .controls { grid-template-columns: 1fr; } }
+    dialog { width: min(880px, 94vw); border: 1px solid var(--line); border-radius: 18px; padding: 0; overflow: hidden; background: var(--surface); color: var(--ink); box-shadow: 0 28px 70px rgba(0,0,0,0.28); }
+    dialog::backdrop { background: rgba(16,18,23,0.65); backdrop-filter: blur(3px); }
+    .m-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+    .m-player { aspect-ratio: 16/9; background: #000; }
+    .m-player iframe { width: 100%; height: 100%; border: 0; }
+    .m-foot { padding: 14px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 0.84rem; color: var(--muted); }
+
+    @media (max-width: 900px) {
+      .editorial { grid-template-columns: 1fr; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .metric:nth-child(3) { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
+      .metric:nth-child(4) { border-top: 1px solid var(--line); }
+    }
   </style>
 </head>
 <body>
@@ -77,58 +93,70 @@
     <header>
       <div>
         <h1 class="brand">NewsSpectrum</h1>
-        <p class="sub">Audience & broadcast signal across shows, views, and engagement</p>
+        <p class="sub">Quiet editorial index of audience reach, engagement, and runtime</p>
       </div>
-      <div class="status" id="status">Loading CSV…</div>
+      <div class="status" id="status">Loading…</div>
     </header>
 
-    <div class="controls">
-      <input id="search" type="search" placeholder="Search headlines, shows, or channels…" />
+    <div class="bar">
+      <input id="search" type="search" placeholder="Search headlines, shows, or publishers…" />
       <select id="showFilter"><option value="">All shows</option></select>
       <select id="sortBy" aria-label="Sort episodes">
-        <option value="views">Sort: Views (high → low)</option>
-        <option value="er">Sort: Engagement Rate</option>
-        <option value="ltv">Sort: Like-to-View %</option>
-        <option value="dur">Sort: Runtime</option>
-        <option value="pos">Sort: Playlist #</option>
+        <option value="views">Views</option>
+        <option value="er">Engagement %</option>
+        <option value="ltv">Like / View %</option>
+        <option value="dur">Runtime</option>
+        <option value="pos">Playlist #</option>
       </select>
+      <div class="seg" role="group" aria-label="Lens">
+        <button type="button" class="active" data-lens="channel">Publisher</button>
+        <button type="button" data-lens="show">Show</button>
+      </div>
     </div>
 
     <div class="pills" id="channelPills"></div>
 
-    <section class="kpis">
-      <div class="kpi"><div class="label">Episodes</div><div class="val" id="kpiCount">—</div><div class="hint" id="kpiHours">—</div></div>
-      <div class="kpi"><div class="label">Total Views</div><div class="val" id="kpiViews">—</div><div class="hint" id="kpiAvgViews">—</div></div>
-      <div class="kpi"><div class="label">Avg. Engagement</div><div class="val" id="kpiER">—</div><div class="hint">engagement_rate_pct</div></div>
-      <div class="kpi"><div class="label">Avg. Like / View</div><div class="val" id="kpiLTV">—</div><div class="hint" id="kpiCTV">—</div></div>
+    <section class="metrics">
+      <div class="metric"><div class="k">Episodes</div><div class="v" id="kpiCount">—</div><div class="n" id="kpiHours">—</div></div>
+      <div class="metric"><div class="k">Total Views</div><div class="v" id="kpiViews">—</div><div class="n" id="kpiAvgViews">—</div></div>
+      <div class="metric"><div class="k">Engagement</div><div class="v" id="kpiER">—</div><div class="n">Avg. engagement rate</div></div>
+      <div class="metric"><div class="k">Like / View</div><div class="v" id="kpiLTV">—</div><div class="n" id="kpiCTV">—</div></div>
     </section>
 
-    <section class="charts">
-      <div class="panel"><h2>Episodes by Publisher</h2><div id="pubChart"></div></div>
-      <div class="panel"><h2>Total Views by Publisher</h2><div id="viewChart"></div></div>
-      <div class="panel"><h2>Avg. Engagement Rate (%)</h2><div id="erChart"></div></div>
+    <section class="editorial">
+      <div class="panel">
+        <div class="panel-head"><h2 id="chartTitle">Views by Publisher</h2><span class="status" id="chartMetricNote">views_clean</span></div>
+        <div id="signalBars"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2 id="ledgerTitle">Engagement Ledger</h2><span class="status">avg ER</span></div>
+        <table class="ledger">
+          <thead><tr><th id="ledgerCol">Entity</th><th>Eps</th><th>ER</th></tr></thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+      </div>
     </section>
 
     <section class="grid" id="grid"></section>
   </div>
 
   <dialog id="modal">
-    <div class="modal-head">
+    <div class="m-head">
       <strong id="modalTitle">Episode</strong>
       <button type="button" id="closeModal">Close</button>
     </div>
-    <div class="modal-player"><iframe id="ytFrame" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
-    <div class="modal-foot">
+    <div class="m-player"><iframe id="ytFrame" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
+    <div class="m-foot">
       <span id="modalMeta"></span>
       <a id="ytExternal" target="_blank" rel="noopener">Open on YouTube</a>
     </div>
   </dialog>
 
   <script>
-    const PALETTE = ["#e11d48","#2563eb","#0d9488","#d97706","#7c3aed","#059669","#db2777","#4f46e5","#ea580c","#0891b2"];
+    const PALETTE = ["#c83e4d","#2f6690","#2a7b76","#b87d2b","#6c5b7b","#3b7a57","#a64d79","#4a5d8a","#c45b28","#3a7ca5"];
     const CSV_PATH = "./prime_shows_master (1).csv";
     const colorMap = new Map();
-    const state = { rows: [], channel: "", show: "", sort: "views", q: "" };
+    const state = { rows: [], channel: "", show: "", lens: "channel", sort: "views", q: "" };
 
     function parseCSV(text) {
       const rows = [];
@@ -197,16 +225,6 @@
       return arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : null;
     }
 
-    function renderBars(elId, entries, formatter) {
-      const max = Math.max(...entries.map(e => e[1]), 1);
-      document.getElementById(elId).innerHTML = entries.slice(0, 10).map(([label, val]) => `
-        <div class="bar-row">
-          <span title="${label}">${label}</span>
-          <div class="bar-track"><div class="bar-fill" style="width:${(val / max) * 100}%;background:${colorMap.get(label) || "#2563eb"}"></div></div>
-          <strong>${formatter(val)}</strong>
-        </div>`).join("");
-    }
-
     function render() {
       const filtered = state.rows.filter(r => {
         if (state.channel && r.channel !== state.channel) return false;
@@ -232,55 +250,67 @@
       const ctvVals = filtered.map(r => r.ctv).filter(v => v !== null);
 
       document.getElementById("kpiCount").textContent = filtered.length.toLocaleString();
-      document.getElementById("kpiHours").textContent = `${(totalSec / 3600).toFixed(1)}h total runtime`;
+      document.getElementById("kpiHours").textContent = `${(totalSec / 3600).toFixed(1)}h runtime`;
       document.getElementById("kpiViews").textContent = fmtCompact(totalViews);
-      document.getElementById("kpiAvgViews").textContent = viewVals.length ? `${fmtCompact(totalViews / viewVals.length)} avg / ep` : "No view data";
+      document.getElementById("kpiAvgViews").textContent = viewVals.length ? `${fmtCompact(totalViews / viewVals.length)} avg` : "—";
       document.getElementById("kpiER").textContent = fmtPct(avg(erVals));
       document.getElementById("kpiLTV").textContent = fmtPct(avg(ltvVals));
-      document.getElementById("kpiCTV").textContent = `Comment/View: ${fmtPct(avg(ctvVals))}`;
+      document.getElementById("kpiCTV").textContent = `C/V ${fmtPct(avg(ctvVals))}`;
 
-      const byPubCount = new Map();
-      const byPubViews = new Map();
-      const byPubER = new Map();
+      const isShow = state.lens === "show";
+      document.getElementById("chartTitle").textContent = isShow ? "Views by Show" : "Views by Publisher";
+      document.getElementById("ledgerTitle").textContent = isShow ? "Show Signal" : "Publisher Signal";
+      document.getElementById("ledgerCol").textContent = isShow ? "Show" : "Publisher";
+
+      const map = new Map();
       filtered.forEach(r => {
-        byPubCount.set(r.channel, (byPubCount.get(r.channel) || 0) + 1);
-        if (r.views !== null && r.views > 0) {
-          byPubViews.set(r.channel, (byPubViews.get(r.channel) || 0) + r.views);
-        }
-        if (r.er !== null) {
-          const arr = byPubER.get(r.channel) || [];
-          arr.push(r.er);
-          byPubER.set(r.channel, arr);
-        }
+        const key = isShow ? r.show : r.channel;
+        const cur = map.get(key) || { count: 0, views: 0, ers: [], channel: r.channel };
+        cur.count += 1;
+        if (r.views !== null && r.views > 0) cur.views += r.views;
+        if (r.er !== null) cur.ers.push(r.er);
+        map.set(key, cur);
       });
 
-      renderBars("pubChart", [...byPubCount.entries()].sort((a, b) => b[1] - a[1]), v => v.toLocaleString());
-      renderBars("viewChart", [...byPubViews.entries()].sort((a, b) => b[1] - a[1]), fmtCompact);
-      renderBars(
-        "erChart",
-        [...byPubER.entries()].map(([k, arr]) => [k, avg(arr) ?? 0]).sort((a, b) => b[1] - a[1]),
-        fmtPct
-      );
+      const entries = [...map.entries()].sort((a, b) => b[1].views - a[1].views);
+      const maxViews = Math.max(...entries.map(([, v]) => v.views), 1);
 
-      document.getElementById("grid").innerHTML = sorted.slice(0, 120).map(r => {
-        const col = colorMap.get(r.channel) || "#2563eb";
+      document.getElementById("signalBars").innerHTML = entries.slice(0, 10).map(([label, v]) => {
+        const col = colorMap.get(v.channel) || "#2f6690";
+        return `
+          <div class="row">
+            <span title="${label}">${label}</span>
+            <div class="track"><div class="fill" style="width:${(v.views / maxViews) * 100}%;background:${col}"></div></div>
+            <div class="num">${fmtCompact(v.views)}</div>
+          </div>`;
+      }).join("");
+
+      document.getElementById("ledgerBody").innerHTML = entries.slice(0, 10).map(([label, v]) => `
+        <tr>
+          <td title="${label}">${label}</td>
+          <td class="num">${v.count.toLocaleString()}</td>
+          <td class="num">${fmtPct(avg(v.ers))}</td>
+        </tr>`).join("");
+
+      document.getElementById("grid").innerHTML = sorted.slice(0, 96).map(r => {
+        const col = colorMap.get(r.channel) || "#2f6690";
         const metaText = `${r.channel} · ${r.show} · ${fmtDur(r.dur)} · ${fmtCompact(r.views)} views · ER ${fmtPct(r.er)} · L/V ${fmtPct(r.ltv)} · C/V ${fmtPct(r.ctv)}`;
         return `
           <article class="card" data-vid="${r.videoId}" data-title="${r.title.replace(/"/g, "&quot;")}" data-meta="${metaText.replace(/"/g, "&quot;")}">
-            <div class="thumb-wrap">
+            <div class="thumb">
               <img loading="lazy" src="https://img.youtube.com/vi/${r.videoId}/hqdefault.jpg" alt="" />
-              ${r.er !== null ? `<span class="badge-er">ER ${fmtPct(r.er)}</span>` : ""}
-              <span class="badge-dur">${fmtDur(r.dur)}</span>
+              <span class="tag">${fmtDur(r.dur)}</span>
             </div>
-            <div class="card-body">
-              <div class="meta"><span class="pub" style="--c:${col}">${r.channel}</span><span>#${r.pos || "—"}</span></div>
-              <h3 class="title">${r.title}</h3>
-              <div class="stats-row">
-                <span class="chip">${fmtCompact(r.views)} views</span>
-                ${r.ltv !== null ? `<span class="chip">L/V ${fmtPct(r.ltv)}</span>` : ""}
-                ${r.ctv !== null ? `<span class="chip">C/V ${fmtPct(r.ctv)}</span>` : ""}
+            <div class="body">
+              <div class="eyebrow">
+                <span class="pub" style="--c:${col}">${isShow ? r.show : r.channel}</span>
+                <span class="rank">#${r.pos || "—"}</span>
               </div>
-              <div class="show">${r.show}</div>
+              <h3 class="title">${r.title}</h3>
+              <div class="foot">
+                <span>${fmtCompact(r.views)} views</span>
+                <span>ER ${fmtPct(r.er)}</span>
+              </div>
             </div>
           </article>`;
       }).join("");
@@ -300,17 +330,14 @@
           const viewsClean = parseNum(r.views_clean);
           const apiViews = parseNum(r.api_views);
           const views = viewsClean !== null ? viewsClean : apiViews;
-          const posNum = parseNum(r.playlist_position);
           return {
             show: (r.show_name || "Untitled Show").trim(),
             channel,
             pos: r.playlist_position || "",
-            posNum,
+            posNum: parseNum(r.playlist_position),
             videoId: (r.video_id || "").trim(),
             title: cleanTitle(r.title || ""),
             dur: parseNum(r.duration_sec) ?? 0,
-            apiViews,
-            viewsClean,
             views,
             ltv: parseNum(r.like_to_view_pct),
             ctv: parseNum(r.comment_to_view_pct),
@@ -323,7 +350,7 @@
       channels.forEach((c, i) => colorMap.set(c, PALETTE[i % PALETTE.length]));
 
       const pills = document.getElementById("channelPills");
-      pills.innerHTML = [`<button type="button" class="pill active" data-ch="">All Channels</button>`,
+      pills.innerHTML = [`<button type="button" class="pill active" data-ch="">All</button>`,
         ...channels.map(c => `<button type="button" class="pill" data-ch="${c}" style="--c:${colorMap.get(c)}"><span class="dot"></span>${c}</button>`)
       ].join("");
       pills.onclick = e => {
@@ -338,6 +365,12 @@
       const showSel = document.getElementById("showFilter");
       showSel.innerHTML = `<option value="">All shows</option>` + shows.map(s => `<option value="${s.replace(/"/g, "&quot;")}">${s}</option>`).join("");
       showSel.onchange = () => { state.show = showSel.value; render(); };
+
+      document.querySelectorAll(".seg button").forEach(btn => btn.addEventListener("click", () => {
+        state.lens = btn.dataset.lens;
+        document.querySelectorAll(".seg button").forEach(b => b.classList.toggle("active", b === btn));
+        render();
+      }));
 
       document.getElementById("sortBy").addEventListener("change", e => { state.sort = e.target.value; render(); });
       document.getElementById("search").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); render(); });
@@ -355,7 +388,7 @@
       });
       document.getElementById("closeModal").addEventListener("click", () => { document.getElementById("ytFrame").src = ""; dialog.close(); });
 
-      document.getElementById("status").textContent = `${state.rows.length.toLocaleString()} episodes · ${channels.length} channels`;
+      document.getElementById("status").textContent = `${state.rows.length.toLocaleString()} episodes · ${channels.length} publishers`;
       render();
     }
     init();
