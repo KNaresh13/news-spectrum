@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>NewsSpectrum — Comparative Signal Index</title>
+  <title>NewsSpectrum — Vitals & Comparative Index</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -23,7 +23,7 @@
     header { display: flex; flex-wrap: wrap; gap: 18px; align-items: baseline; justify-content: space-between; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
     .brand { font-family: "EB Garamond", Georgia, serif; font-size: clamp(2.2rem, 4.2vw, 3.2rem); font-weight: 500; letter-spacing: -0.02em; margin: 0; line-height: 1; }
     .sub { color: var(--muted); margin: 8px 0 0; font-size: 0.92rem; }
-    .status { font-size: 0.8rem; color: var(--muted); }
+    .status { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 
     .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 20px 0 12px; }
     .bar input { flex: 1 1 240px; min-width: 190px; }
@@ -34,28 +34,34 @@
     .seg button { border: 0; background: transparent; padding: 6px 13px; border-radius: 999px; font-size: 0.82rem; color: var(--muted); }
     .seg button.active { background: var(--ink); color: var(--surface); }
 
-    .pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 24px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 26px; }
     .pill { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; font-size: 0.82rem; color: var(--muted); }
     .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c, #2563eb); }
     .pill.active { color: var(--ink); border-color: var(--ink); background: #fff; }
 
-    .compare-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 28px; }
-    .compare-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-    .compare-top h2 { margin: 0; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); }
+    .shelf { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; margin-bottom: 26px; }
+    .shelf-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; justify-content: space-between; margin-bottom: 16px; }
+    .shelf-head h2 { margin: 0; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; }
+    .shelf-note { font-size: 0.78rem; color: var(--muted); }
+
+    .vitals-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .vital { padding: 16px 16px 16px 0; }
+    .vital + .vital { border-left: 1px solid var(--line); padding-left: 18px; }
+    .vital .k { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .vital .v { font-family: "EB Garamond", Georgia, serif; font-size: 2.05rem; line-height: 1.05; margin-top: 6px; font-variant-numeric: tabular-nums; }
+    .vital .n { font-size: 0.78rem; color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+
     .compare-picks { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .vs { font-family: "EB Garamond", Georgia, serif; font-style: italic; color: var(--muted); padding: 0 2px; }
-    .cmp-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+    .cmp-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; font-variant-numeric: tabular-nums; margin-bottom: 22px; }
     .cmp-table th { text-align: left; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 0 8px 10px; border-bottom: 1px solid var(--line); }
     .cmp-table th:not(:first-child), .cmp-table td:not(:first-child) { text-align: right; }
     .cmp-table td { padding: 9px 8px; border-bottom: 1px dashed rgba(22,24,29,0.08); }
     .cmp-win { font-weight: 700; color: var(--ink); }
     .cmp-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
 
-    .editorial { display: grid; grid-template-columns: 1.15fr 1.25fr; gap: 28px; margin-bottom: 34px; }
-    .panel { padding: 6px 0; }
-    .panel-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
-    .panel h2 { margin: 0; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); font-weight: 600; }
-
+    .editorial { display: grid; grid-template-columns: 1.15fr 1.25fr; gap: 28px; }
+    .panel h3 { margin: 0 0 12px; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); font-weight: 600; }
     .row { display: grid; grid-template-columns: minmax(0, 155px) 1fr 72px; gap: 10px; align-items: center; padding: 8px 6px; border-bottom: 1px dashed rgba(22,24,29,0.08); font-size: 0.84rem; cursor: pointer; border-radius: 8px; }
     .row:hover, .row.is-active { background: rgba(22,24,29,0.05); }
     .row.is-active { font-weight: 600; }
@@ -93,6 +99,9 @@
 
     @media (max-width: 960px) {
       .editorial { grid-template-columns: 1fr; }
+      .vitals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .vital:nth-child(3) { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
+      .vital:nth-child(4) { border-top: 1px solid var(--line); }
       .cmp-table { font-size: 0.8rem; }
     }
   </style>
@@ -102,7 +111,7 @@
     <header>
       <div>
         <h1 class="brand">NewsSpectrum</h1>
-        <p class="sub">Comparative broadcast index — reach, per-episode efficiency, and engagement</p>
+        <p class="sub">Broadcast index — general vitals shelf, comparative shelf, and episode wall</p>
       </div>
       <div class="status" id="status">Loading…</div>
     </header>
@@ -125,9 +134,40 @@
 
     <div class="pills" id="channelPills"></div>
 
-    <section class="compare-box">
-      <div class="compare-top">
-        <h2>Head-to-Head Comparison</h2>
+    <!-- Shelf 1: General Vitals -->
+    <section class="shelf" aria-label="General Vitals">
+      <div class="shelf-head">
+        <h2>General Vitals</h2>
+        <span class="shelf-note" id="vitalsNote">Filtered slice</span>
+      </div>
+      <div class="vitals-grid">
+        <div class="vital">
+          <div class="k">Episodes & Runtime</div>
+          <div class="v" id="vCount">—</div>
+          <div class="n" id="vRuntime">—</div>
+        </div>
+        <div class="vital">
+          <div class="k">Total Views</div>
+          <div class="v" id="vViews">—</div>
+          <div class="n" id="vAvgViews">—</div>
+        </div>
+        <div class="vital">
+          <div class="k">Avg. Engagement</div>
+          <div class="v" id="vER">—</div>
+          <div class="n" id="vERCoverage">—</div>
+        </div>
+        <div class="vital">
+          <div class="k">Like / View & Comment / View</div>
+          <div class="v" id="vLTV">—</div>
+          <div class="n" id="vCTV">—</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shelf 2: Comparison -->
+    <section class="shelf" aria-label="Comparison">
+      <div class="shelf-head">
+        <h2>Comparison Shelf</h2>
         <div class="compare-picks">
           <select id="cmpA" aria-label="Compare A"></select>
           <span class="vs">vs</span>
@@ -136,19 +176,19 @@
         </div>
       </div>
       <div id="cmpGrid"></div>
-    </section>
 
-    <section class="editorial">
-      <div class="panel">
-        <div class="panel-head"><h2 id="chartTitle">Total Views by Publisher</h2><span class="status">click row to filter</span></div>
-        <div id="signalBars"></div>
-      </div>
-      <div class="panel">
-        <div class="panel-head"><h2 id="ledgerTitle">Comparative Ledger</h2><span class="status">share · avg/ep · ER</span></div>
-        <table class="ledger">
-          <thead><tr><th id="ledgerCol">Entity</th><th>Share</th><th>Avg / Ep</th><th>ER</th><th>L/V</th></tr></thead>
-          <tbody id="ledgerBody"></tbody>
-        </table>
+      <div class="editorial">
+        <div class="panel">
+          <h3 id="chartTitle">Total Views by Publisher</h3>
+          <div id="signalBars"></div>
+        </div>
+        <div class="panel">
+          <h3 id="ledgerTitle">Publisher Ledger</h3>
+          <table class="ledger">
+            <thead><tr><th id="ledgerCol">Entity</th><th>Share</th><th>Avg / Ep</th><th>ER</th><th>L/V</th></tr></thead>
+            <tbody id="ledgerBody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -271,10 +311,30 @@
       };
       const sorted = [...filtered].sort(sorters[state.sort] || sorters.views);
 
+      // Shelf 1: General Vitals
+      const totalSec = filtered.reduce((a, b) => a + b.dur, 0);
+      const viewRows = filtered.filter(r => r.views !== null && r.views > 0);
+      const totalViews = viewRows.reduce((a, b) => a + b.views, 0);
+      const erVals = filtered.map(r => r.er).filter(v => v !== null);
+      const ltvVals = filtered.map(r => r.ltv).filter(v => v !== null);
+      const ctvVals = filtered.map(r => r.ctv).filter(v => v !== null);
+      const uniqueShows = new Set(filtered.map(r => r.show)).size;
+
+      document.getElementById("vitalsNote").textContent = `${uniqueShows} shows · ${viewRows.length.toLocaleString()} with views`;
+      document.getElementById("vCount").textContent = filtered.length.toLocaleString();
+      document.getElementById("vRuntime").textContent = `${(totalSec / 3600).toFixed(1)}h total`;
+      document.getElementById("vViews").textContent = fmtCompact(totalViews);
+      document.getElementById("vAvgViews").textContent = viewRows.length ? `${fmtCompact(totalViews / viewRows.length)} avg / ep` : "—";
+      document.getElementById("vER").textContent = fmtPct(avg(erVals));
+      document.getElementById("vERCoverage").textContent = `${erVals.length.toLocaleString()} scored`;
+      document.getElementById("vLTV").textContent = fmtPct(avg(ltvVals));
+      document.getElementById("vCTV").textContent = `Comment / View: ${fmtPct(avg(ctvVals))}`;
+
+      // Shelf 2: Comparison
       const isShow = state.lens === "show";
       const activeKey = isShow ? state.show : state.channel;
       document.getElementById("chartTitle").textContent = isShow ? "Total Views by Show" : "Total Views by Publisher";
-      document.getElementById("ledgerTitle").textContent = isShow ? "Show Comparison" : "Publisher Comparison";
+      document.getElementById("ledgerTitle").textContent = isShow ? "Show Ledger" : "Publisher Ledger";
       document.getElementById("ledgerCol").textContent = isShow ? "Show" : "Publisher";
 
       const map = new Map();
@@ -365,9 +425,10 @@
           </tr>`;
       }).join("");
 
+      // Episode wall
       document.getElementById("grid").innerHTML = sorted.slice(0, 96).map(r => {
         const col = colorMap.get(r.channel) || "#2f6690";
-        const metaText = `${r.channel} · ${r.show} · ${fmtDur(r.dur)} · ${fmtCompact(r.views)} views · ER ${fmtPct(r.er)} · L/V ${fmtPct(r.ltv)}`;
+        const metaText = `${r.channel} · ${r.show} · ${fmtDur(r.dur)} · ${fmtCompact(r.views)} views · ER ${fmtPct(r.er)} · L/V ${fmtPct(r.ltv)} · C/V ${fmtPct(r.ctv)}`;
         return `
           <article class="card" tabindex="0" data-vid="${escapeAttr(r.videoId)}" data-title="${escapeAttr(r.title)}" data-meta="${escapeAttr(metaText)}">
             <div class="thumb">
@@ -413,6 +474,7 @@
             dur: parseNum(r.duration_sec) ?? 0,
             views,
             ltv: parseNum(r.like_to_view_pct),
+            ctv: parseNum(r.comment_to_view_pct),
             er: parseNum(r.engagement_rate_pct)
           };
         })
