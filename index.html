@@ -18,7 +18,7 @@
     }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-    .wrap { max-width: 1260px; margin: 0 auto; padding: 34px 22px 72px; }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 34px 22px 76px; }
 
     header { display: flex; flex-wrap: wrap; gap: 18px; align-items: baseline; justify-content: space-between; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
     .brand { font-family: "EB Garamond", Georgia, serif; font-size: clamp(2.2rem, 4.2vw, 3.2rem); font-weight: 500; letter-spacing: -0.02em; margin: 0; line-height: 1; }
@@ -53,16 +53,38 @@
 
     .compare-picks { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .vs { font-family: "EB Garamond", Georgia, serif; font-style: italic; color: var(--muted); padding: 0 2px; }
-    .cmp-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; font-variant-numeric: tabular-nums; margin-bottom: 22px; }
+
+    .viz-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .viz-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 15px; display: flex; flex-direction: column; }
+    .viz-card h3 { margin: 0 0 10px; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); font-weight: 600; }
+    .donut-wrap { display: flex; align-items: center; gap: 12px; }
+    .donut-legend { font-size: 0.75rem; display: grid; gap: 4px; flex: 1; min-width: 0; }
+    .donut-legend div { display: flex; justify-content: space-between; gap: 6px; }
+    .donut-legend span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tow-row { margin-bottom: 9px; font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+    .tow-top { display: flex; justify-content: space-between; margin-bottom: 3px; color: var(--muted); }
+    .tow-top strong { color: var(--ink); }
+    .tow-track { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; height: 7px; }
+    .tow-l { display: flex; justify-content: flex-end; background: rgba(22,24,29,0.06); border-radius: 999px 0 0 999px; overflow: hidden; }
+    .tow-r { display: flex; justify-content: flex-start; background: rgba(22,24,29,0.06); border-radius: 0 999px 999px 0; overflow: hidden; }
+
+    .issue-matrix { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px; margin-bottom: 20px; }
+    .issue-tile { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; cursor: pointer; transition: border-color .15s ease; }
+    .issue-tile:hover, .issue-tile.is-active { border-color: var(--ink); }
+    .issue-tile .top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; font-size: 0.78rem; font-weight: 600; }
+    .issue-tile .split { display: flex; height: 6px; border-radius: 999px; overflow: hidden; background: rgba(22,24,29,0.07); margin: 8px 0 6px; }
+    .issue-tile .subm { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    .cmp-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; font-variant-numeric: tabular-nums; margin-bottom: 20px; }
     .cmp-table th { text-align: left; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 0 8px 10px; border-bottom: 1px solid var(--line); }
     .cmp-table th:not(:first-child), .cmp-table td:not(:first-child) { text-align: right; }
-    .cmp-table td { padding: 9px 8px; border-bottom: 1px dashed rgba(22,24,29,0.08); }
+    .cmp-table td { padding: 8px 8px; border-bottom: 1px dashed rgba(22,24,29,0.08); }
     .cmp-win { font-weight: 700; color: var(--ink); }
     .cmp-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
 
     .editorial { display: grid; grid-template-columns: 1.05fr 1.35fr; gap: 28px; }
     .panel h3 { margin: 0 0 12px; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); font-weight: 600; }
-    .row { display: grid; grid-template-columns: minmax(0, 165px) 1fr 74px; gap: 10px; align-items: center; padding: 8px 6px; border-bottom: 1px dashed rgba(22,24,29,0.08); font-size: 0.84rem; cursor: pointer; border-radius: 8px; }
+    .row { display: grid; grid-template-columns: minmax(0, 165px) 1fr 74px; gap: 10px; align-items: center; padding: 7px 6px; border-bottom: 1px dashed rgba(22,24,29,0.08); font-size: 0.83rem; cursor: pointer; border-radius: 8px; }
     .row:hover, .row.is-active { background: rgba(22,24,29,0.05); }
     .row.is-active { font-weight: 600; }
     .row span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -72,10 +94,14 @@
 
     table.ledger { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
     table.ledger th { text-align: left; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 0 6px 10px; border-bottom: 1px solid var(--line); }
-    table.ledger td { padding: 8px 6px; border-bottom: 1px dashed rgba(22,24,29,0.08); font-variant-numeric: tabular-nums; cursor: pointer; }
+    table.ledger td { padding: 7px 6px; border-bottom: 1px dashed rgba(22,24,29,0.08); font-variant-numeric: tabular-nums; cursor: pointer; }
     table.ledger tr:hover td, table.ledger tr.is-active td { background: rgba(22,24,29,0.05); }
     table.ledger tr.is-active td { font-weight: 600; }
     table.ledger th:not(:first-child), table.ledger td:not(:first-child) { text-align: right; }
+
+    .wall-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 10px 0 16px; }
+    .wall-head h2 { margin: 0; font-family: "EB Garamond", Georgia, serif; font-size: 1.7rem; font-weight: 500; }
+    .wall-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 20px; }
     .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: transform .18s ease, border-color .18s ease; }
@@ -83,6 +109,7 @@
     .thumb { position: relative; aspect-ratio: 16/9; background: #14161b; overflow: hidden; }
     .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .tag { position: absolute; bottom: 9px; right: 9px; background: rgba(22,24,29,0.82); color: #fff; font-size: 0.72rem; padding: 3px 7px; border-radius: 6px; font-variant-numeric: tabular-nums; }
+    .pick-tag { position: absolute; top: 9px; left: 9px; background: rgba(255,255,255,0.94); color: var(--ink); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; }
     .body { padding: 14px 15px 16px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
     .eyebrow { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 600; }
     .pub { color: var(--c, var(--ink)); }
@@ -97,8 +124,9 @@
     .m-player iframe { width: 100%; height: 100%; border: 0; }
     .m-foot { padding: 14px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 0.84rem; color: var(--muted); }
 
+    @media (max-width: 1120px) { .viz-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 960px) {
-      .editorial { grid-template-columns: 1fr; }
+      .viz-grid, .editorial { grid-template-columns: 1fr; }
       .vitals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .vital:nth-child(3) { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
       .vital:nth-child(4) { border-top: 1px solid var(--line); }
@@ -111,7 +139,7 @@
     <header>
       <div>
         <h1 class="brand">NewsSpectrum</h1>
-        <p class="sub">Vitals shelf, comparative matrix, month & issue lenses, and episode wall</p>
+        <p class="sub">Vitals shelf, comparative diagrams, issue matrix, and best-of spotlight wall</p>
       </div>
       <div class="status" id="status">Loading…</div>
     </header>
@@ -139,7 +167,6 @@
 
     <div class="pills" id="channelPills"></div>
 
-    <!-- Shelf 1: General Vitals -->
     <section class="shelf" aria-label="General Vitals">
       <div class="shelf-head">
         <h2>General Vitals</h2>
@@ -169,7 +196,6 @@
       </div>
     </section>
 
-    <!-- Shelf 2: Comparison -->
     <section class="shelf" aria-label="Comparison">
       <div class="shelf-head">
         <h2>Comparison Shelf</h2>
@@ -180,6 +206,27 @@
           <button type="button" id="resetFilter">Reset filters</button>
         </div>
       </div>
+
+      <div class="viz-grid">
+        <div class="viz-card">
+          <h3>Reach vs. Engagement Map</h3>
+          <div id="quadChart"></div>
+        </div>
+        <div class="viz-card">
+          <h3>View Share Ring</h3>
+          <div id="donutChart" class="donut-wrap"></div>
+        </div>
+        <div class="viz-card">
+          <h3>Tug-of-War (A vs B)</h3>
+          <div id="towChart"></div>
+        </div>
+        <div class="viz-card">
+          <h3>Monthly Pulse (Views)</h3>
+          <div id="pulseChart"></div>
+        </div>
+      </div>
+
+      <div class="issue-matrix" id="issueMatrix"></div>
       <div id="cmpGrid"></div>
 
       <div class="editorial">
@@ -205,6 +252,24 @@
         </div>
       </div>
     </section>
+
+    <div class="wall-head">
+      <div>
+        <h2 id="wallTitle">Top Episodes</h2>
+        <div class="shelf-note" id="wallSub">Ranked by active sort</div>
+      </div>
+      <div class="wall-controls">
+        <div class="seg" role="group" aria-label="Wall scope">
+          <button type="button" class="active" data-scope="all">Filtered Slice</button>
+          <button type="button" data-scope="duel">Best of A vs B</button>
+        </div>
+        <select id="duelRank" aria-label="Duel ranking criterion">
+          <option value="views">Best Reach (Views)</option>
+          <option value="er">Best Engagement (ER)</option>
+          <option value="vpm">Fastest (Views / Min)</option>
+        </select>
+      </div>
+    </div>
 
     <section class="grid" id="grid"></section>
   </div>
@@ -233,7 +298,11 @@
     ];
 
     const colorMap = new Map();
-    const state = { rows: [], channel: "", show: "", month: "", issue: "", lens: "channel", sort: "views", q: "", cmpA: "", cmpB: "" };
+    const state = {
+      rows: [], channel: "", show: "", month: "", issue: "",
+      lens: "channel", sort: "views", scope: "all", duelRank: "views",
+      q: "", cmpA: "", cmpB: ""
+    };
 
     function parseCSV(text) {
       const rows = [];
@@ -326,6 +395,123 @@
       return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
     }
 
+    function renderDiagrams(filtered, entries, grandViews, a, b, colA, colB, baseER) {
+      const top = entries.slice(0, 10);
+
+      // 1. Reach vs. Engagement Bubble Map
+      const pts = top.map(([label, v]) => ({
+        label,
+        x: v.viewEps ? v.views / v.viewEps : 0,
+        y: avg(v.ers) ?? 0,
+        r: Math.max(4.5, Math.min(16, Math.sqrt(v.views / (grandViews || 1)) * 28)),
+        col: colorMap.get(v.channel) || "#2f6690"
+      }));
+      const maxX = Math.max(...pts.map(p => p.x), 1) * 1.12;
+      const maxY = Math.max(...pts.map(p => p.y), 1) * 1.15;
+      const avgX = pts.length ? pts.reduce((s, p) => s + p.x, 0) / pts.length : 0;
+      const xPx = x => 26 + (x / maxX) * 224;
+      const yPx = y => 136 - (y / maxY) * 112;
+
+      document.getElementById("quadChart").innerHTML = `
+        <svg viewBox="0 0 260 156" width="100%" role="img" aria-label="Reach vs Engagement bubble map">
+          <line x1="26" y1="136" x2="252" y2="136" stroke="rgba(22,24,29,0.16)" />
+          <line x1="26" y1="20" x2="26" y2="136" stroke="rgba(22,24,29,0.16)" />
+          <line x1="${xPx(avgX)}" y1="20" x2="${xPx(avgX)}" y2="136" stroke="rgba(22,24,29,0.14)" stroke-dasharray="3 3" />
+          <line x1="26" y1="${yPx(baseER)}" x2="252" y2="${yPx(baseER)}" stroke="rgba(22,24,29,0.14)" stroke-dasharray="3 3" />
+          ${pts.map(p => `
+            <circle cx="${xPx(p.x).toFixed(1)}" cy="${yPx(p.y).toFixed(1)}" r="${p.r.toFixed(1)}" fill="${p.col}" fill-opacity="0.72" stroke="#fff" stroke-width="1.2">
+              <title>${escapeAttr(p.label)} — Avg ${fmtCompact(p.x)} · ER ${fmtPct(p.y)}</title>
+            </circle>`).join("")}
+          <text x="138" y="152" text-anchor="middle" font-size="8.5" fill="#686d78">Avg Views / Ep →</text>
+          <text x="9" y="78" text-anchor="middle" font-size="8.5" fill="#686d78" transform="rotate(-90 9 78)">ER % →</text>
+        </svg>`;
+
+      // 2. View Share Donut Ring
+      const C = 2 * Math.PI * 36;
+      let offset = 0;
+      const ring = top.slice(0, 5).map(([label, v]) => {
+        const frac = grandViews ? v.views / grandViews : 0;
+        const dash = frac * C;
+        const col = colorMap.get(v.channel) || "#2f6690";
+        const seg = `<circle cx="50" cy="50" r="36" fill="none" stroke="${col}" stroke-width="13" stroke-dasharray="${dash.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" />`;
+        offset += dash;
+        return { seg, label, pct: (frac * 100).toFixed(1), col };
+      });
+      document.getElementById("donutChart").innerHTML = `
+        <svg viewBox="0 0 100 100" width="98" height="98" style="transform:rotate(-90deg);flex-shrink:0">
+          <circle cx="50" cy="50" r="36" fill="none" stroke="rgba(22,24,29,0.06)" stroke-width="13" />
+          ${ring.map(r => r.seg).join("")}
+        </svg>
+        <div class="donut-legend">
+          ${ring.map(r => `<div><span><i style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${r.col};margin-right:5px"></i>${escapeAttr(r.label)}</span><strong>${r.pct}%</strong></div>`).join("")}
+        </div>`;
+
+      // 3. Tug-of-War (A vs B)
+      const aAvgV = a.viewEps ? a.views / a.viewEps : 0;
+      const bAvgV = b.viewEps ? b.views / b.viewEps : 0;
+      const aER = avg(a.ers) ?? 0;
+      const bER = avg(b.ers) ?? 0;
+      const aLTV = avg(a.ltvs) ?? 0;
+      const bLTV = avg(b.ltvs) ?? 0;
+      const tow = [
+        ["Views", a.views, b.views, fmtCompact(a.views), fmtCompact(b.views)],
+        ["Avg/Ep", aAvgV, bAvgV, fmtCompact(aAvgV), fmtCompact(bAvgV)],
+        ["ER %", aER, bER, fmtPct(aER), fmtPct(bER)],
+        ["L/V %", aLTV, bLTV, fmtPct(aLTV), fmtPct(bLTV)]
+      ];
+      document.getElementById("towChart").innerHTML = tow.map(([lbl, va, vb, fa, fb]) => {
+        const sum = (va + vb) || 1;
+        return `
+          <div class="tow-row">
+            <div class="tow-top"><strong>${fa}</strong><span>${lbl}</span><strong>${fb}</strong></div>
+            <div class="tow-track">
+              <div class="tow-l"><div style="width:${((va / sum) * 100).toFixed(1)}%;background:${colA}"></div></div>
+              <div class="tow-r"><div style="width:${((vb / sum) * 100).toFixed(1)}%;background:${colB}"></div></div>
+            </div>
+          </div>`;
+      }).join("");
+
+      // 4. Monthly Pulse Spark-Columns
+      const mMap = new Map();
+      filtered.forEach(r => {
+        if (!r.month) return;
+        mMap.set(r.month, (mMap.get(r.month) || 0) + (r.views || 0));
+      });
+      const months = [...mMap.entries()].sort((x, y) => x[0].localeCompare(y[0])).slice(-24);
+      const maxM = Math.max(...months.map(m => m[1]), 1);
+      const bw = months.length ? 236 / months.length : 8;
+      document.getElementById("pulseChart").innerHTML = months.length ? `
+        <svg viewBox="0 0 250 144" width="100%" role="img" aria-label="Monthly views spark columns">
+          <line x1="6" y1="124" x2="244" y2="124" stroke="rgba(22,24,29,0.14)" />
+          ${months.map(([m, v], i) => {
+            const h = Math.max(2, (v / maxM) * 106);
+            return `<rect x="${(8 + i * bw).toFixed(1)}" y="${(124 - h).toFixed(1)}" width="${Math.max(2, bw - 2).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="#2f6690" fill-opacity="0.78"><title>${m}: ${fmtCompact(v)} views</title></rect>`;
+          }).join("")}
+          <text x="8" y="138" font-size="8.5" fill="#686d78">${months[0][0]}</text>
+          <text x="242" y="138" text-anchor="end" font-size="8.5" fill="#686d78">${months[months.length - 1][0]}</text>
+        </svg>` : `<div class="shelf-note">No dated rows in slice</div>`;
+
+      // 5. Issue Overlap Matrix for A vs B
+      const issueNames = [...new Set(filtered.map(r => r.issue))].sort();
+      document.getElementById("issueMatrix").innerHTML = issueNames.map(iss => {
+        const sub = filtered.filter(r => r.issue === iss);
+        const vA = sub.filter(r => r.show === state.cmpA || r.channel === state.cmpA).reduce((s, r) => s + (r.views || 0), 0);
+        const vB = sub.filter(r => r.show === state.cmpB || r.channel === state.cmpB).reduce((s, r) => s + (r.views || 0), 0);
+        const tot = (vA + vB) || 1;
+        const avgEr = avg(sub.map(r => r.er).filter(x => x !== null));
+        const active = state.issue === iss ? " is-active" : "";
+        return `
+          <div class="issue-tile${active}" data-issue="${escapeAttr(iss)}">
+            <div class="top"><span>${escapeAttr(iss)}</span><span>${fmtPct(avgEr)}</span></div>
+            <div class="split">
+              <div style="width:${((vA / tot) * 100).toFixed(1)}%;background:${colA}"></div>
+              <div style="width:${((vB / tot) * 100).toFixed(1)}%;background:${colB}"></div>
+            </div>
+            <div class="subm"><span>A ${fmtCompact(vA)}</span><span>B ${fmtCompact(vB)}</span></div>
+          </div>`;
+      }).join("");
+    }
+
     function render() {
       const filtered = state.rows.filter(r => {
         if (state.channel && r.channel !== state.channel) return false;
@@ -336,17 +522,6 @@
         return true;
       });
 
-      const sorters = {
-        views: (a, b) => (b.views ?? -1) - (a.views ?? -1),
-        er: (a, b) => (b.er ?? -1) - (a.er ?? -1),
-        ltv: (a, b) => (b.ltv ?? -1) - (a.ltv ?? -1),
-        ctv: (a, b) => (b.ctv ?? -1) - (a.ctv ?? -1),
-        vpm: (a, b) => (b.vpm ?? -1) - (a.vpm ?? -1),
-        recent: (a, b) => (b.publishedTs || 0) - (a.publishedTs || 0)
-      };
-      const sorted = [...filtered].sort(sorters[state.sort] || sorters.views);
-
-      // Shelf 1: General Vitals
       const totalSec = filtered.reduce((a, b) => a + b.dur, 0);
       const viewRows = filtered.filter(r => r.views !== null && r.views > 0);
       const totalViews = viewRows.reduce((a, b) => a + b.views, 0);
@@ -371,7 +546,6 @@
       document.getElementById("vLTV").textContent = fmtPct(avgLTV);
       document.getElementById("vCTV").textContent = `C/V ${fmtPct(avgCTV)} · L:C ${lcRatioGlobal ? lcRatioGlobal.toFixed(1) + "x" : "—"}`;
 
-      // Shelf 2: Comparison
       const lens = state.lens;
       const activeKey = lens === "show" ? state.show : lens === "month" ? state.month : lens === "issue" ? state.issue : state.channel;
       const labelsMap = { channel: "Publisher", show: "Show", month: "Month", issue: "Issue" };
@@ -410,6 +584,9 @@
       const b = map.get(state.cmpB) || { count: 0, views: 0, viewEps: 0, likes: 0, comments: 0, ers: [], ltvs: [], vpms: [], channel: "" };
       const colA = colorMap.get(a.channel) || "#2f6690";
       const colB = colorMap.get(b.channel) || "#686d78";
+
+      renderDiagrams(filtered, entries, grandViews, a, b, colA, colB, avgER ?? 0);
+
       const aAvgV = a.viewEps ? a.views / a.viewEps : 0;
       const bAvgV = b.viewEps ? b.views / b.viewEps : 0;
       const aER = avg(a.ers) ?? 0;
@@ -483,14 +660,42 @@
           </tr>`;
       }).join("");
 
-      // Episode wall
-      document.getElementById("grid").innerHTML = sorted.slice(0, 96).map(r => {
+      // Thumbnail wall: either Filtered Slice or Best of A vs B
+      let cards = [];
+      if (state.scope === "duel") {
+        const matchEntity = (r, key) => lens === "show" ? r.show === key : lens === "month" ? r.month === key : lens === "issue" ? r.issue === key : r.channel === key;
+        const rankFn = state.duelRank === "er"
+          ? (x, y) => (y.er ?? -1) - (x.er ?? -1)
+          : state.duelRank === "vpm"
+            ? (x, y) => (y.vpm ?? -1) - (x.vpm ?? -1)
+            : (x, y) => (y.views ?? -1) - (x.views ?? -1);
+        const topA = filtered.filter(r => matchEntity(r, state.cmpA)).sort(rankFn).slice(0, 12).map((r, i) => ({ r, badge: `A #${i + 1}` }));
+        const topB = filtered.filter(r => matchEntity(r, state.cmpB)).sort(rankFn).slice(0, 12).map((r, i) => ({ r, badge: `B #${i + 1}` }));
+        cards = [...topA, ...topB].sort((x, y) => rankFn(x.r, y.r));
+        document.getElementById("wallTitle").textContent = `Best of ${state.cmpA} vs ${state.cmpB}`;
+        document.getElementById("wallSub").textContent = `Top 12 per side by ${state.duelRank.toUpperCase()}`;
+      } else {
+        const sorters = {
+          views: (a, b) => (b.views ?? -1) - (a.views ?? -1),
+          er: (a, b) => (b.er ?? -1) - (a.er ?? -1),
+          ltv: (a, b) => (b.ltv ?? -1) - (a.ltv ?? -1),
+          ctv: (a, b) => (b.ctv ?? -1) - (a.ctv ?? -1),
+          vpm: (a, b) => (b.vpm ?? -1) - (a.vpm ?? -1),
+          recent: (a, b) => (b.publishedTs || 0) - (a.publishedTs || 0)
+        };
+        cards = [...filtered].sort(sorters[state.sort] || sorters.views).slice(0, 96).map(r => ({ r, badge: "" }));
+        document.getElementById("wallTitle").textContent = "Top Episodes";
+        document.getElementById("wallSub").textContent = `Showing ${cards.length} of ${filtered.length.toLocaleString()} matching episodes`;
+      }
+
+      document.getElementById("grid").innerHTML = cards.map(({ r, badge }) => {
         const col = colorMap.get(r.channel) || "#2f6690";
         const metaText = `${r.channel} · ${r.show} · ${r.month || "—"} · ${r.issue} · ${fmtDur(r.dur)} · ${fmtCompact(r.views)} views · ${fmtCompact(r.likes)} likes · ${fmtCompact(r.comments)} comments · ER ${fmtPct(r.er)}`;
         return `
           <article class="card" tabindex="0" data-vid="${escapeAttr(r.videoId)}" data-title="${escapeAttr(r.title)}" data-meta="${escapeAttr(metaText)}">
             <div class="thumb">
               <img loading="lazy" src="https://img.youtube.com/vi/${escapeAttr(r.videoId)}/hqdefault.jpg" alt="" />
+              ${badge ? `<span class="pick-tag">${badge}</span>` : ""}
               <span class="tag">${fmtDur(r.dur)}</span>
             </div>
             <div class="body">
@@ -579,12 +784,19 @@
       monthSel.onchange = () => { state.month = monthSel.value; render(); };
       issueSel.onchange = () => { state.issue = issueSel.value; render(); };
 
-      document.querySelectorAll(".seg button").forEach(btn => btn.addEventListener("click", () => {
+      document.querySelectorAll('.seg[aria-label="Lens"] button').forEach(btn => btn.addEventListener("click", () => {
         state.lens = btn.dataset.lens;
-        document.querySelectorAll(".seg button").forEach(b => b.classList.toggle("active", b === btn));
+        document.querySelectorAll('.seg[aria-label="Lens"] button').forEach(b => b.classList.toggle("active", b === btn));
         render();
       }));
 
+      document.querySelectorAll('.seg[aria-label="Wall scope"] button').forEach(btn => btn.addEventListener("click", () => {
+        state.scope = btn.dataset.scope;
+        document.querySelectorAll('.seg[aria-label="Wall scope"] button').forEach(b => b.classList.toggle("active", b === btn));
+        render();
+      }));
+
+      document.getElementById("duelRank").addEventListener("change", e => { state.duelRank = e.target.value; render(); });
       document.getElementById("cmpA").addEventListener("change", e => { state.cmpA = e.target.value; render(); });
       document.getElementById("cmpB").addEventListener("change", e => { state.cmpB = e.target.value; render(); });
       document.getElementById("resetFilter").addEventListener("click", () => {
@@ -592,6 +804,15 @@
         document.getElementById("search").value = "";
         showSel.value = ""; monthSel.value = ""; issueSel.value = "";
         pills.querySelectorAll(".pill").forEach((b, i) => b.classList.toggle("active", i === 0));
+        render();
+      });
+
+      document.getElementById("issueMatrix").addEventListener("click", e => {
+        const tile = e.target.closest("[data-issue]");
+        if (!tile) return;
+        const iss = tile.dataset.issue;
+        state.issue = state.issue === iss ? "" : iss;
+        issueSel.value = state.issue;
         render();
       });
 
