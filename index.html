@@ -29,6 +29,7 @@
     .bar input { flex: 1 1 240px; min-width: 190px; }
     input, select, button { font: inherit; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 9px 14px; font-size: 0.86rem; }
     button { cursor: pointer; font-weight: 500; }
+    button:focus-visible, select:focus-visible, input:focus-visible, .card:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
     .seg { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
     .seg button { border: 0; background: transparent; padding: 6px 13px; border-radius: 999px; font-size: 0.82rem; color: var(--muted); }
     .seg button.active { background: var(--ink); color: var(--surface); }
@@ -43,21 +44,21 @@
     .compare-top h2 { margin: 0; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); }
     .compare-picks { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .vs { font-family: "EB Garamond", Georgia, serif; font-style: italic; color: var(--muted); padding: 0 2px; }
-    .cmp-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-    .cmp-cell { border-top: 1px solid var(--line); padding-top: 10px; }
-    .cmp-cell .lbl { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-    .cmp-pair { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 6px; font-variant-numeric: tabular-nums; }
-    .cmp-a { font-weight: 700; font-size: 1.05rem; }
-    .cmp-b { font-weight: 600; font-size: 1.05rem; color: var(--muted); }
-    .cmp-delta { font-size: 0.74rem; color: var(--muted); margin-top: 3px; }
+    .cmp-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+    .cmp-table th { text-align: left; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 0 8px 10px; border-bottom: 1px solid var(--line); }
+    .cmp-table th:not(:first-child), .cmp-table td:not(:first-child) { text-align: right; }
+    .cmp-table td { padding: 9px 8px; border-bottom: 1px dashed rgba(22,24,29,0.08); }
+    .cmp-win { font-weight: 700; color: var(--ink); }
+    .cmp-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
 
     .editorial { display: grid; grid-template-columns: 1.15fr 1.25fr; gap: 28px; margin-bottom: 34px; }
     .panel { padding: 6px 0; }
     .panel-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
     .panel h2 { margin: 0; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); font-weight: 600; }
 
-    .row { display: grid; grid-template-columns: minmax(0, 155px) 1fr 72px; gap: 10px; align-items: center; padding: 8px 4px; border-bottom: 1px dashed rgba(22,24,29,0.08); font-size: 0.84rem; cursor: pointer; }
-    .row:hover { background: rgba(22,24,29,0.03); }
+    .row { display: grid; grid-template-columns: minmax(0, 155px) 1fr 72px; gap: 10px; align-items: center; padding: 8px 6px; border-bottom: 1px dashed rgba(22,24,29,0.08); font-size: 0.84rem; cursor: pointer; border-radius: 8px; }
+    .row:hover, .row.is-active { background: rgba(22,24,29,0.05); }
+    .row.is-active { font-weight: 600; }
     .row span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .track { height: 6px; border-radius: 999px; background: rgba(22,24,29,0.07); overflow: hidden; }
     .fill { height: 100%; border-radius: 999px; }
@@ -66,7 +67,8 @@
     table.ledger { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
     table.ledger th { text-align: left; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 0 6px 10px; border-bottom: 1px solid var(--line); }
     table.ledger td { padding: 8px 6px; border-bottom: 1px dashed rgba(22,24,29,0.08); font-variant-numeric: tabular-nums; cursor: pointer; }
-    table.ledger tr:hover td { background: rgba(22,24,29,0.03); }
+    table.ledger tr:hover td, table.ledger tr.is-active td { background: rgba(22,24,29,0.05); }
+    table.ledger tr.is-active td { font-weight: 600; }
     table.ledger th:not(:first-child), table.ledger td:not(:first-child) { text-align: right; }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 20px; }
@@ -91,7 +93,7 @@
 
     @media (max-width: 960px) {
       .editorial { grid-template-columns: 1fr; }
-      .cmp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cmp-table { font-size: 0.8rem; }
     }
   </style>
 </head>
@@ -133,7 +135,7 @@
           <button type="button" id="resetFilter">Reset filters</button>
         </div>
       </div>
-      <div class="cmp-grid" id="cmpGrid"></div>
+      <div id="cmpGrid"></div>
     </section>
 
     <section class="editorial">
@@ -209,7 +211,13 @@
     }
 
     function cleanTitle(raw) {
-      return (raw || "").replace(/\s*\|\s*(The Palki Sharma Show|IGR|India Global Review).*$/i, "").trim() || raw;
+      return (raw || "")
+        .replace(/\u00a0/g, " ")
+        .replace(/\s*\|\s*(The Palki Sharma Show|IGR|India Global Review|ANI Podcast with Smita Prakash).*$/i, "")
+        .replace(/^\s*EP-\d+\s*\|\s*/i, "")
+        .replace(/\s*\|\s*EP-\d+\s*$/i, "")
+        .replace(/\s*\|\s*/g, " | ")
+        .trim() || raw;
     }
 
     function fmtDur(sec) {
@@ -242,6 +250,10 @@
       return `${d >= 0 ? "+" : ""}${d.toFixed(0)}% vs B`;
     }
 
+    function escapeAttr(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    }
+
     function render() {
       const filtered = state.rows.filter(r => {
         if (state.channel && r.channel !== state.channel) return false;
@@ -260,6 +272,7 @@
       const sorted = [...filtered].sort(sorters[state.sort] || sorters.views);
 
       const isShow = state.lens === "show";
+      const activeKey = isShow ? state.show : state.channel;
       document.getElementById("chartTitle").textContent = isShow ? "Total Views by Show" : "Total Views by Publisher";
       document.getElementById("ledgerTitle").textContent = isShow ? "Show Comparison" : "Publisher Comparison";
       document.getElementById("ledgerCol").textContent = isShow ? "Show" : "Publisher";
@@ -283,11 +296,13 @@
       const cmpBSel = document.getElementById("cmpB");
       if (!labels.includes(state.cmpA)) state.cmpA = labels[0] || "";
       if (!labels.includes(state.cmpB)) state.cmpB = labels[1] || labels[0] || "";
-      cmpASel.innerHTML = labels.map(l => `<option value="${l.replace(/"/g, "&quot;")}" ${l === state.cmpA ? "selected" : ""}>${l}</option>`).join("");
-      cmpBSel.innerHTML = labels.map(l => `<option value="${l.replace(/"/g, "&quot;")}" ${l === state.cmpB ? "selected" : ""}>${l}</option>`).join("");
+      cmpASel.innerHTML = labels.map(l => `<option value="${escapeAttr(l)}" ${l === state.cmpA ? "selected" : ""}>${l}</option>`).join("");
+      cmpBSel.innerHTML = labels.map(l => `<option value="${escapeAttr(l)}" ${l === state.cmpB ? "selected" : ""}>${l}</option>`).join("");
 
-      const a = map.get(state.cmpA) || { count: 0, views: 0, viewEps: 0, dur: 0, ers: [], ltvs: [] };
-      const b = map.get(state.cmpB) || { count: 0, views: 0, viewEps: 0, dur: 0, ers: [], ltvs: [] };
+      const a = map.get(state.cmpA) || { count: 0, views: 0, viewEps: 0, dur: 0, ers: [], ltvs: [], channel: "" };
+      const b = map.get(state.cmpB) || { count: 0, views: 0, viewEps: 0, dur: 0, ers: [], ltvs: [], channel: "" };
+      const colA = colorMap.get(a.channel) || "#2f6690";
+      const colB = colorMap.get(b.channel) || "#686d78";
       const aAvgV = a.viewEps ? a.views / a.viewEps : 0;
       const bAvgV = b.viewEps ? b.views / b.viewEps : 0;
       const aER = avg(a.ers) ?? 0;
@@ -295,25 +310,42 @@
       const aLTV = avg(a.ltvs) ?? 0;
       const bLTV = avg(b.ltvs) ?? 0;
 
-      document.getElementById("cmpGrid").innerHTML = [
-        ["Episodes", a.count.toLocaleString(), b.count.toLocaleString(), pctDelta(a.count, b.count)],
-        ["Total Views", fmtCompact(a.views), fmtCompact(b.views), pctDelta(a.views, b.views)],
-        ["Avg Views / Ep", fmtCompact(aAvgV), fmtCompact(bAvgV), pctDelta(aAvgV, bAvgV)],
-        ["Engagement", fmtPct(aER), fmtPct(bER), `${(aER - bER) >= 0 ? "+" : ""}${(aER - bER).toFixed(2)} pts`],
-        ["Like / View", fmtPct(aLTV), fmtPct(bLTV), `${(aLTV - bLTV) >= 0 ? "+" : ""}${(aLTV - bLTV).toFixed(2)} pts`]
-      ].map(([lbl, va, vb, delta]) => `
-        <div class="cmp-cell">
-          <div class="lbl">${lbl}</div>
-          <div class="cmp-pair"><span class="cmp-a">${va}</span><span class="cmp-b">${vb}</span></div>
-          <div class="cmp-delta">${delta}</div>
-        </div>`).join("");
+      const cmpRows = [
+        ["Episodes", a.count, b.count, a.count.toLocaleString(), b.count.toLocaleString(), pctDelta(a.count, b.count)],
+        ["Total Views", a.views, b.views, fmtCompact(a.views), fmtCompact(b.views), pctDelta(a.views, b.views)],
+        ["Avg Views / Ep", aAvgV, bAvgV, fmtCompact(aAvgV), fmtCompact(bAvgV), pctDelta(aAvgV, bAvgV)],
+        ["Engagement", aER, bER, fmtPct(aER), fmtPct(bER), `${(aER - bER) >= 0 ? "+" : ""}${(aER - bER).toFixed(2)} pts`],
+        ["Like / View", aLTV, bLTV, fmtPct(aLTV), fmtPct(bLTV), `${(aLTV - bLTV) >= 0 ? "+" : ""}${(aLTV - bLTV).toFixed(2)} pts`]
+      ];
+
+      document.getElementById("cmpGrid").innerHTML = `
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th><span class="cmp-dot" style="background:${colA}"></span>${state.cmpA || "A"}</th>
+              <th><span class="cmp-dot" style="background:${colB}"></span>${state.cmpB || "B"}</th>
+              <th>Delta (A vs B)</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${cmpRows.map(([lbl, ra, rb, fa, fb, delta]) => `
+              <tr>
+                <td>${lbl}</td>
+                <td class="${ra >= rb ? "cmp-win" : ""}">${fa}</td>
+                <td class="${rb > ra ? "cmp-win" : ""}">${fb}</td>
+                <td>${delta}</td>
+              </tr>`).join("")}
+          </tbody>
+        </table>`;
 
       const maxViews = Math.max(...entries.map(([, v]) => v.views), 1);
       document.getElementById("signalBars").innerHTML = entries.slice(0, 10).map(([label, v]) => {
         const col = colorMap.get(v.channel) || "#2f6690";
+        const activeCls = activeKey === label ? " is-active" : "";
         return `
-          <div class="row" data-key="${label.replace(/"/g, "&quot;")}">
-            <span title="${label}">${label}</span>
+          <div class="row${activeCls}" data-key="${escapeAttr(label)}">
+            <span title="${escapeAttr(label)}">${label}</span>
             <div class="track"><div class="fill" style="width:${(v.views / maxViews) * 100}%;background:${col}"></div></div>
             <div class="num">${fmtCompact(v.views)}</div>
           </div>`;
@@ -322,9 +354,10 @@
       document.getElementById("ledgerBody").innerHTML = entries.slice(0, 10).map(([label, v]) => {
         const share = grandViews ? (v.views / grandViews) * 100 : 0;
         const avgEp = v.viewEps ? v.views / v.viewEps : 0;
+        const activeCls = activeKey === label ? ' class="is-active"' : "";
         return `
-          <tr data-key="${label.replace(/"/g, "&quot;")}">
-            <td title="${label}">${label}</td>
+          <tr${activeCls} data-key="${escapeAttr(label)}">
+            <td title="${escapeAttr(label)}">${label}</td>
             <td>${share.toFixed(1)}%</td>
             <td>${fmtCompact(avgEp)}</td>
             <td>${fmtPct(avg(v.ers))}</td>
@@ -336,9 +369,9 @@
         const col = colorMap.get(r.channel) || "#2f6690";
         const metaText = `${r.channel} · ${r.show} · ${fmtDur(r.dur)} · ${fmtCompact(r.views)} views · ER ${fmtPct(r.er)} · L/V ${fmtPct(r.ltv)}`;
         return `
-          <article class="card" data-vid="${r.videoId}" data-title="${r.title.replace(/"/g, "&quot;")}" data-meta="${metaText.replace(/"/g, "&quot;")}">
+          <article class="card" tabindex="0" data-vid="${escapeAttr(r.videoId)}" data-title="${escapeAttr(r.title)}" data-meta="${escapeAttr(metaText)}">
             <div class="thumb">
-              <img loading="lazy" src="https://img.youtube.com/vi/${r.videoId}/hqdefault.jpg" alt="" />
+              <img loading="lazy" src="https://img.youtube.com/vi/${escapeAttr(r.videoId)}/hqdefault.jpg" alt="" />
               <span class="tag">${fmtDur(r.dur)}</span>
             </div>
             <div class="body">
@@ -390,7 +423,7 @@
 
       const pills = document.getElementById("channelPills");
       pills.innerHTML = [`<button type="button" class="pill active" data-ch="">All</button>`,
-        ...channels.map(c => `<button type="button" class="pill" data-ch="${c}" style="--c:${colorMap.get(c)}"><span class="dot"></span>${c}</button>`)
+        ...channels.map(c => `<button type="button" class="pill" data-ch="${escapeAttr(c)}" style="--c:${colorMap.get(c)}"><span class="dot"></span>${c}</button>`)
       ].join("");
       pills.onclick = e => {
         const btn = e.target.closest(".pill");
@@ -402,7 +435,7 @@
 
       const shows = [...new Set(state.rows.map(r => r.show))].sort();
       const showSel = document.getElementById("showFilter");
-      showSel.innerHTML = `<option value="">All shows</option>` + shows.map(s => `<option value="${s.replace(/"/g, "&quot;")}">${s}</option>`).join("");
+      showSel.innerHTML = `<option value="">All shows</option>` + shows.map(s => `<option value="${escapeAttr(s)}">${s}</option>`).join("");
       showSel.onchange = () => { state.show = showSel.value; render(); };
 
       document.querySelectorAll(".seg button").forEach(btn => btn.addEventListener("click", () => {
@@ -436,16 +469,17 @@
       document.getElementById("search").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); render(); });
 
       const dialog = document.getElementById("modal");
-      document.getElementById("grid").addEventListener("click", e => {
-        const card = e.target.closest(".card");
-        if (!card) return;
+      const openCard = card => {
         const vid = card.dataset.vid;
         document.getElementById("modalTitle").textContent = card.dataset.title;
         document.getElementById("modalMeta").textContent = card.dataset.meta;
         document.getElementById("ytFrame").src = `https://www.youtube.com/embed/${vid}?autoplay=1`;
         document.getElementById("ytExternal").href = `https://www.youtube.com/watch?v=${vid}`;
         dialog.showModal();
-      });
+      };
+      const grid = document.getElementById("grid");
+      grid.addEventListener("click", e => { const card = e.target.closest(".card"); if (card) openCard(card); });
+      grid.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { const card = e.target.closest(".card"); if (card) { e.preventDefault(); openCard(card); } } });
       document.getElementById("closeModal").addEventListener("click", () => { document.getElementById("ytFrame").src = ""; dialog.close(); });
 
       document.getElementById("status").textContent = `${state.rows.length.toLocaleString()} episodes · ${channels.length} publishers`;
