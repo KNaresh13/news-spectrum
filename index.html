@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>NewsSpectrum — Signal Index</title>
+  <title>NewsSpectrum — Comparative Signal Index</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -13,78 +13,85 @@
       --surface: #fbfaf7;
       --ink: #16181d;
       --muted: #686d78;
-      --line: rgba(22, 24, 29, 0.1);
+      --line: rgba(22, 24, 29, 0.11);
       --radius: 14px;
     }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-    .wrap { max-width: 1220px; margin: 0 auto; padding: 36px 22px 72px; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 34px 22px 72px; }
 
-    header { display: flex; flex-wrap: wrap; gap: 18px; align-items: baseline; justify-content: space-between; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+    header { display: flex; flex-wrap: wrap; gap: 18px; align-items: baseline; justify-content: space-between; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
     .brand { font-family: "EB Garamond", Georgia, serif; font-size: clamp(2.2rem, 4.2vw, 3.2rem); font-weight: 500; letter-spacing: -0.02em; margin: 0; line-height: 1; }
     .sub { color: var(--muted); margin: 8px 0 0; font-size: 0.92rem; }
-    .status { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.02em; }
+    .status { font-size: 0.8rem; color: var(--muted); }
 
-    .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 22px 0 14px; }
-    .bar input { flex: 1 1 260px; min-width: 200px; }
-    input, select, button { font: inherit; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 9px 15px; font-size: 0.88rem; }
-    button { cursor: pointer; font-weight: 500; transition: background .15s ease, color .15s ease; }
+    .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 20px 0 12px; }
+    .bar input { flex: 1 1 240px; min-width: 190px; }
+    input, select, button { font: inherit; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 9px 14px; font-size: 0.86rem; }
+    button { cursor: pointer; font-weight: 500; }
     .seg { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
     .seg button { border: 0; background: transparent; padding: 6px 13px; border-radius: 999px; font-size: 0.82rem; color: var(--muted); }
     .seg button.active { background: var(--ink); color: var(--surface); }
 
-    .pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 26px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 24px; }
     .pill { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; font-size: 0.82rem; color: var(--muted); }
-    .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c, #2563eb); opacity: 0.9; }
+    .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c, #2563eb); }
     .pill.active { color: var(--ink); border-color: var(--ink); background: #fff; }
 
-    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 30px; }
-    .metric { padding: 18px 16px 18px 0; }
-    .metric + .metric { border-left: 1px solid var(--line); padding-left: 20px; }
-    .metric .k { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); }
-    .metric .v { font-family: "EB Garamond", Georgia, serif; font-size: 2.1rem; line-height: 1.05; margin-top: 6px; }
-    .metric .n { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+    .compare-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 28px; }
+    .compare-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .compare-top h2 { margin: 0; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); }
+    .compare-picks { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .vs { font-family: "EB Garamond", Georgia, serif; font-style: italic; color: var(--muted); padding: 0 2px; }
+    .cmp-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+    .cmp-cell { border-top: 1px solid var(--line); padding-top: 10px; }
+    .cmp-cell .lbl { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .cmp-pair { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 6px; font-variant-numeric: tabular-nums; }
+    .cmp-a { font-weight: 700; font-size: 1.05rem; }
+    .cmp-b { font-weight: 600; font-size: 1.05rem; color: var(--muted); }
+    .cmp-delta { font-size: 0.74rem; color: var(--muted); margin-top: 3px; }
 
-    .editorial { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; margin-bottom: 34px; }
+    .editorial { display: grid; grid-template-columns: 1.15fr 1.25fr; gap: 28px; margin-bottom: 34px; }
     .panel { padding: 6px 0; }
-    .panel-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+    .panel-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
     .panel h2 { margin: 0; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); font-weight: 600; }
-    .row { display: grid; grid-template-columns: minmax(0, 165px) 1fr 78px; gap: 12px; align-items: center; padding: 7px 0; border-bottom: 1px dashed rgba(22,24,29,0.08); font-size: 0.84rem; }
+
+    .row { display: grid; grid-template-columns: minmax(0, 155px) 1fr 72px; gap: 10px; align-items: center; padding: 8px 4px; border-bottom: 1px dashed rgba(22,24,29,0.08); font-size: 0.84rem; cursor: pointer; }
+    .row:hover { background: rgba(22,24,29,0.03); }
     .row span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .track { height: 5px; border-radius: 999px; background: rgba(22,24,29,0.07); overflow: hidden; }
+    .track { height: 6px; border-radius: 999px; background: rgba(22,24,29,0.07); overflow: hidden; }
     .fill { height: 100%; border-radius: 999px; }
     .num { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-    table.ledger { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-    table.ledger th { text-align: left; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 0 6px 10px; border-bottom: 1px solid var(--line); font-weight: 600; }
-    table.ledger td { padding: 8px 6px; border-bottom: 1px dashed rgba(22,24,29,0.08); }
-    table.ledger td:last-child, table.ledger th:last-child { text-align: right; }
+    table.ledger { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    table.ledger th { text-align: left; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 0 6px 10px; border-bottom: 1px solid var(--line); }
+    table.ledger td { padding: 8px 6px; border-bottom: 1px dashed rgba(22,24,29,0.08); font-variant-numeric: tabular-nums; cursor: pointer; }
+    table.ledger tr:hover td { background: rgba(22,24,29,0.03); }
+    table.ledger th:not(:first-child), table.ledger td:not(:first-child) { text-align: right; }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 20px; }
     .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: transform .18s ease, border-color .18s ease; }
     .card:hover { transform: translateY(-2px); border-color: rgba(22,24,29,0.28); }
     .thumb { position: relative; aspect-ratio: 16/9; background: #14161b; overflow: hidden; }
     .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .tag { position: absolute; bottom: 9px; right: 9px; background: rgba(22,24,29,0.82); backdrop-filter: blur(6px); color: #fff; font-size: 0.72rem; padding: 3px 7px; border-radius: 6px; font-variant-numeric: tabular-nums; }
+    .tag { position: absolute; bottom: 9px; right: 9px; background: rgba(22,24,29,0.82); color: #fff; font-size: 0.72rem; padding: 3px 7px; border-radius: 6px; font-variant-numeric: tabular-nums; }
     .body { padding: 14px 15px 16px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
-    .eyebrow { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em; }
+    .eyebrow { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 600; }
     .pub { color: var(--c, var(--ink)); }
     .rank { color: var(--muted); font-variant-numeric: tabular-nums; }
     .title { font-family: "EB Garamond", Georgia, serif; font-size: 1.24rem; line-height: 1.22; margin: 0; font-weight: 500; }
     .foot { margin-top: auto; padding-top: 6px; display: flex; justify-content: space-between; gap: 8px; font-size: 0.76rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-    dialog { width: min(880px, 94vw); border: 1px solid var(--line); border-radius: 18px; padding: 0; overflow: hidden; background: var(--surface); color: var(--ink); box-shadow: 0 28px 70px rgba(0,0,0,0.28); }
-    dialog::backdrop { background: rgba(16,18,23,0.65); backdrop-filter: blur(3px); }
+    dialog { width: min(880px, 94vw); border: 1px solid var(--line); border-radius: 18px; padding: 0; overflow: hidden; background: var(--surface); color: var(--ink); }
+    dialog::backdrop { background: rgba(16,18,23,0.65); }
     .m-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
     .m-player { aspect-ratio: 16/9; background: #000; }
     .m-player iframe { width: 100%; height: 100%; border: 0; }
     .m-foot { padding: 14px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 0.84rem; color: var(--muted); }
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .editorial { grid-template-columns: 1fr; }
-      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .metric:nth-child(3) { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
-      .metric:nth-child(4) { border-top: 1px solid var(--line); }
+      .cmp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
 </head>
@@ -93,7 +100,7 @@
     <header>
       <div>
         <h1 class="brand">NewsSpectrum</h1>
-        <p class="sub">Quiet editorial index of audience reach, engagement, and runtime</p>
+        <p class="sub">Comparative broadcast index — reach, per-episode efficiency, and engagement</p>
       </div>
       <div class="status" id="status">Loading…</div>
     </header>
@@ -102,11 +109,11 @@
       <input id="search" type="search" placeholder="Search headlines, shows, or publishers…" />
       <select id="showFilter"><option value="">All shows</option></select>
       <select id="sortBy" aria-label="Sort episodes">
-        <option value="views">Views</option>
-        <option value="er">Engagement %</option>
-        <option value="ltv">Like / View %</option>
-        <option value="dur">Runtime</option>
-        <option value="pos">Playlist #</option>
+        <option value="views">Sort: Views</option>
+        <option value="er">Sort: Engagement %</option>
+        <option value="ltv">Sort: Like / View %</option>
+        <option value="dur">Sort: Runtime</option>
+        <option value="pos">Sort: Playlist #</option>
       </select>
       <div class="seg" role="group" aria-label="Lens">
         <button type="button" class="active" data-lens="channel">Publisher</button>
@@ -116,22 +123,28 @@
 
     <div class="pills" id="channelPills"></div>
 
-    <section class="metrics">
-      <div class="metric"><div class="k">Episodes</div><div class="v" id="kpiCount">—</div><div class="n" id="kpiHours">—</div></div>
-      <div class="metric"><div class="k">Total Views</div><div class="v" id="kpiViews">—</div><div class="n" id="kpiAvgViews">—</div></div>
-      <div class="metric"><div class="k">Engagement</div><div class="v" id="kpiER">—</div><div class="n">Avg. engagement rate</div></div>
-      <div class="metric"><div class="k">Like / View</div><div class="v" id="kpiLTV">—</div><div class="n" id="kpiCTV">—</div></div>
+    <section class="compare-box">
+      <div class="compare-top">
+        <h2>Head-to-Head Comparison</h2>
+        <div class="compare-picks">
+          <select id="cmpA" aria-label="Compare A"></select>
+          <span class="vs">vs</span>
+          <select id="cmpB" aria-label="Compare B"></select>
+          <button type="button" id="resetFilter">Reset filters</button>
+        </div>
+      </div>
+      <div class="cmp-grid" id="cmpGrid"></div>
     </section>
 
     <section class="editorial">
       <div class="panel">
-        <div class="panel-head"><h2 id="chartTitle">Views by Publisher</h2><span class="status" id="chartMetricNote">views_clean</span></div>
+        <div class="panel-head"><h2 id="chartTitle">Total Views by Publisher</h2><span class="status">click row to filter</span></div>
         <div id="signalBars"></div>
       </div>
       <div class="panel">
-        <div class="panel-head"><h2 id="ledgerTitle">Engagement Ledger</h2><span class="status">avg ER</span></div>
+        <div class="panel-head"><h2 id="ledgerTitle">Comparative Ledger</h2><span class="status">share · avg/ep · ER</span></div>
         <table class="ledger">
-          <thead><tr><th id="ledgerCol">Entity</th><th>Eps</th><th>ER</th></tr></thead>
+          <thead><tr><th id="ledgerCol">Entity</th><th>Share</th><th>Avg / Ep</th><th>ER</th><th>L/V</th></tr></thead>
           <tbody id="ledgerBody"></tbody>
         </table>
       </div>
@@ -156,7 +169,7 @@
     const PALETTE = ["#c83e4d","#2f6690","#2a7b76","#b87d2b","#6c5b7b","#3b7a57","#a64d79","#4a5d8a","#c45b28","#3a7ca5"];
     const CSV_PATH = "./prime_shows_master (1).csv";
     const colorMap = new Map();
-    const state = { rows: [], channel: "", show: "", lens: "channel", sort: "views", q: "" };
+    const state = { rows: [], channel: "", show: "", lens: "channel", sort: "views", q: "", cmpA: "", cmpB: "" };
 
     function parseCSV(text) {
       const rows = [];
@@ -196,9 +209,7 @@
     }
 
     function cleanTitle(raw) {
-      return (raw || "")
-        .replace(/\s*\|\s*(The Palki Sharma Show|IGR|India Global Review).*$/i, "")
-        .trim() || raw;
+      return (raw || "").replace(/\s*\|\s*(The Palki Sharma Show|IGR|India Global Review).*$/i, "").trim() || raw;
     }
 
     function fmtDur(sec) {
@@ -210,7 +221,7 @@
     }
 
     function fmtCompact(n) {
-      if (n === null || n === undefined) return "—";
+      if (n === null || n === undefined || !Number.isFinite(n)) return "—";
       if (n >= 1e9) return `${(n / 1e9).toFixed(2)}B`;
       if (n >= 1e6) return `${(n / 1e6).toFixed(2)}M`;
       if (n >= 1e3) return `${(n / 1e3).toFixed(1)}K`;
@@ -218,11 +229,17 @@
     }
 
     function fmtPct(n) {
-      return n === null || n === undefined ? "—" : `${n.toFixed(2)}%`;
+      return n === null || n === undefined || !Number.isFinite(n) ? "—" : `${n.toFixed(2)}%`;
     }
 
     function avg(arr) {
       return arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : null;
+    }
+
+    function pctDelta(a, b) {
+      if (!b) return "—";
+      const d = ((a - b) / b) * 100;
+      return `${d >= 0 ? "+" : ""}${d.toFixed(0)}% vs B`;
     }
 
     function render() {
@@ -242,59 +259,82 @@
       };
       const sorted = [...filtered].sort(sorters[state.sort] || sorters.views);
 
-      const totalSec = filtered.reduce((a, b) => a + b.dur, 0);
-      const viewVals = filtered.map(r => r.views).filter(v => v !== null && v > 0);
-      const totalViews = viewVals.reduce((a, b) => a + b, 0);
-      const erVals = filtered.map(r => r.er).filter(v => v !== null);
-      const ltvVals = filtered.map(r => r.ltv).filter(v => v !== null);
-      const ctvVals = filtered.map(r => r.ctv).filter(v => v !== null);
-
-      document.getElementById("kpiCount").textContent = filtered.length.toLocaleString();
-      document.getElementById("kpiHours").textContent = `${(totalSec / 3600).toFixed(1)}h runtime`;
-      document.getElementById("kpiViews").textContent = fmtCompact(totalViews);
-      document.getElementById("kpiAvgViews").textContent = viewVals.length ? `${fmtCompact(totalViews / viewVals.length)} avg` : "—";
-      document.getElementById("kpiER").textContent = fmtPct(avg(erVals));
-      document.getElementById("kpiLTV").textContent = fmtPct(avg(ltvVals));
-      document.getElementById("kpiCTV").textContent = `C/V ${fmtPct(avg(ctvVals))}`;
-
       const isShow = state.lens === "show";
-      document.getElementById("chartTitle").textContent = isShow ? "Views by Show" : "Views by Publisher";
-      document.getElementById("ledgerTitle").textContent = isShow ? "Show Signal" : "Publisher Signal";
+      document.getElementById("chartTitle").textContent = isShow ? "Total Views by Show" : "Total Views by Publisher";
+      document.getElementById("ledgerTitle").textContent = isShow ? "Show Comparison" : "Publisher Comparison";
       document.getElementById("ledgerCol").textContent = isShow ? "Show" : "Publisher";
 
       const map = new Map();
+      let grandViews = 0;
       filtered.forEach(r => {
         const key = isShow ? r.show : r.channel;
-        const cur = map.get(key) || { count: 0, views: 0, ers: [], channel: r.channel };
+        const cur = map.get(key) || { count: 0, views: 0, viewEps: 0, dur: 0, ers: [], ltvs: [], channel: r.channel };
         cur.count += 1;
-        if (r.views !== null && r.views > 0) cur.views += r.views;
+        cur.dur += r.dur;
+        if (r.views !== null && r.views > 0) { cur.views += r.views; cur.viewEps += 1; grandViews += r.views; }
         if (r.er !== null) cur.ers.push(r.er);
+        if (r.ltv !== null) cur.ltvs.push(r.ltv);
         map.set(key, cur);
       });
 
       const entries = [...map.entries()].sort((a, b) => b[1].views - a[1].views);
-      const maxViews = Math.max(...entries.map(([, v]) => v.views), 1);
+      const labels = entries.map(([k]) => k);
+      const cmpASel = document.getElementById("cmpA");
+      const cmpBSel = document.getElementById("cmpB");
+      if (!labels.includes(state.cmpA)) state.cmpA = labels[0] || "";
+      if (!labels.includes(state.cmpB)) state.cmpB = labels[1] || labels[0] || "";
+      cmpASel.innerHTML = labels.map(l => `<option value="${l.replace(/"/g, "&quot;")}" ${l === state.cmpA ? "selected" : ""}>${l}</option>`).join("");
+      cmpBSel.innerHTML = labels.map(l => `<option value="${l.replace(/"/g, "&quot;")}" ${l === state.cmpB ? "selected" : ""}>${l}</option>`).join("");
 
+      const a = map.get(state.cmpA) || { count: 0, views: 0, viewEps: 0, dur: 0, ers: [], ltvs: [] };
+      const b = map.get(state.cmpB) || { count: 0, views: 0, viewEps: 0, dur: 0, ers: [], ltvs: [] };
+      const aAvgV = a.viewEps ? a.views / a.viewEps : 0;
+      const bAvgV = b.viewEps ? b.views / b.viewEps : 0;
+      const aER = avg(a.ers) ?? 0;
+      const bER = avg(b.ers) ?? 0;
+      const aLTV = avg(a.ltvs) ?? 0;
+      const bLTV = avg(b.ltvs) ?? 0;
+
+      document.getElementById("cmpGrid").innerHTML = [
+        ["Episodes", a.count.toLocaleString(), b.count.toLocaleString(), pctDelta(a.count, b.count)],
+        ["Total Views", fmtCompact(a.views), fmtCompact(b.views), pctDelta(a.views, b.views)],
+        ["Avg Views / Ep", fmtCompact(aAvgV), fmtCompact(bAvgV), pctDelta(aAvgV, bAvgV)],
+        ["Engagement", fmtPct(aER), fmtPct(bER), `${(aER - bER) >= 0 ? "+" : ""}${(aER - bER).toFixed(2)} pts`],
+        ["Like / View", fmtPct(aLTV), fmtPct(bLTV), `${(aLTV - bLTV) >= 0 ? "+" : ""}${(aLTV - bLTV).toFixed(2)} pts`]
+      ].map(([lbl, va, vb, delta]) => `
+        <div class="cmp-cell">
+          <div class="lbl">${lbl}</div>
+          <div class="cmp-pair"><span class="cmp-a">${va}</span><span class="cmp-b">${vb}</span></div>
+          <div class="cmp-delta">${delta}</div>
+        </div>`).join("");
+
+      const maxViews = Math.max(...entries.map(([, v]) => v.views), 1);
       document.getElementById("signalBars").innerHTML = entries.slice(0, 10).map(([label, v]) => {
         const col = colorMap.get(v.channel) || "#2f6690";
         return `
-          <div class="row">
+          <div class="row" data-key="${label.replace(/"/g, "&quot;")}">
             <span title="${label}">${label}</span>
             <div class="track"><div class="fill" style="width:${(v.views / maxViews) * 100}%;background:${col}"></div></div>
             <div class="num">${fmtCompact(v.views)}</div>
           </div>`;
       }).join("");
 
-      document.getElementById("ledgerBody").innerHTML = entries.slice(0, 10).map(([label, v]) => `
-        <tr>
-          <td title="${label}">${label}</td>
-          <td class="num">${v.count.toLocaleString()}</td>
-          <td class="num">${fmtPct(avg(v.ers))}</td>
-        </tr>`).join("");
+      document.getElementById("ledgerBody").innerHTML = entries.slice(0, 10).map(([label, v]) => {
+        const share = grandViews ? (v.views / grandViews) * 100 : 0;
+        const avgEp = v.viewEps ? v.views / v.viewEps : 0;
+        return `
+          <tr data-key="${label.replace(/"/g, "&quot;")}">
+            <td title="${label}">${label}</td>
+            <td>${share.toFixed(1)}%</td>
+            <td>${fmtCompact(avgEp)}</td>
+            <td>${fmtPct(avg(v.ers))}</td>
+            <td>${fmtPct(avg(v.ltvs))}</td>
+          </tr>`;
+      }).join("");
 
       document.getElementById("grid").innerHTML = sorted.slice(0, 96).map(r => {
         const col = colorMap.get(r.channel) || "#2f6690";
-        const metaText = `${r.channel} · ${r.show} · ${fmtDur(r.dur)} · ${fmtCompact(r.views)} views · ER ${fmtPct(r.er)} · L/V ${fmtPct(r.ltv)} · C/V ${fmtPct(r.ctv)}`;
+        const metaText = `${r.channel} · ${r.show} · ${fmtDur(r.dur)} · ${fmtCompact(r.views)} views · ER ${fmtPct(r.er)} · L/V ${fmtPct(r.ltv)}`;
         return `
           <article class="card" data-vid="${r.videoId}" data-title="${r.title.replace(/"/g, "&quot;")}" data-meta="${metaText.replace(/"/g, "&quot;")}">
             <div class="thumb">
@@ -319,7 +359,7 @@
     async function init() {
       const res = await fetch(encodeURI(CSV_PATH));
       if (!res.ok) {
-        document.getElementById("status").textContent = "CSV not found";
+        document.getElementById("status").textContent = `CSV fetch failed (${res.status})`;
         return;
       }
       const raw = parseCSV(await res.text());
@@ -340,7 +380,6 @@
             dur: parseNum(r.duration_sec) ?? 0,
             views,
             ltv: parseNum(r.like_to_view_pct),
-            ctv: parseNum(r.comment_to_view_pct),
             er: parseNum(r.engagement_rate_pct)
           };
         })
@@ -371,6 +410,27 @@
         document.querySelectorAll(".seg button").forEach(b => b.classList.toggle("active", b === btn));
         render();
       }));
+
+      document.getElementById("cmpA").addEventListener("change", e => { state.cmpA = e.target.value; render(); });
+      document.getElementById("cmpB").addEventListener("change", e => { state.cmpB = e.target.value; render(); });
+      document.getElementById("resetFilter").addEventListener("click", () => {
+        state.channel = ""; state.show = ""; state.q = "";
+        document.getElementById("search").value = "";
+        showSel.value = "";
+        pills.querySelectorAll(".pill").forEach((b, i) => b.classList.toggle("active", i === 0));
+        render();
+      });
+
+      const onEntityClick = e => {
+        const el = e.target.closest("[data-key]");
+        if (!el) return;
+        const key = el.dataset.key;
+        if (state.lens === "show") { state.show = state.show === key ? "" : key; showSel.value = state.show; }
+        else { state.channel = state.channel === key ? "" : key; pills.querySelectorAll(".pill").forEach(b => b.classList.toggle("active", b.dataset.ch === state.channel)); }
+        render();
+      };
+      document.getElementById("signalBars").addEventListener("click", onEntityClick);
+      document.getElementById("ledgerBody").addEventListener("click", onEntityClick);
 
       document.getElementById("sortBy").addEventListener("change", e => { state.sort = e.target.value; render(); });
       document.getElementById("search").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); render(); });
